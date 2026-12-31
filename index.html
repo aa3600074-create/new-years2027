@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>✨ ميثاق 2027 | پەیمانی 2027 ✨</title>
+  <title>🎆 ميثاق 2027 | پەیمانی 2027 🥂</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -11,14 +11,12 @@
     :root {
       --accent: #f4b8c8;
       --accent-2: #c9a7ff;
-      --accent-deep: #7c3aed;
-      --rose-deep: #9d174d;
       --border: rgba(244, 184, 200, 0.34);
       --text: #fdf7fb;
       --muted: #e2d4f0;
       --danger: #ff7b9c;
-      --paper-bg: linear-gradient(165deg, #fff8fa 0%, #f6e7ee 100%);
-      --paper-line: rgba(136, 58, 94, 0.14);
+      --paper-bg: linear-gradient(165deg, #fff8fa 0%, #f5dce6 100%);
+      --paper-line: rgba(157, 44, 94, 0.14);
       --paper-ink: #291421;
       --paper-accent: #9d2c5e;
       --env-bg: linear-gradient(145deg, #ffe7ef, #e8bfd1);
@@ -42,26 +40,23 @@
     }
     body.lang-ku { font-family: 'Vazirmatn', 'Tajawal', sans-serif; }
 
-    /* خلفية فنية بالصور + إيموجيات عائمة */
-    .bg-art {
+    .ny-backdrop {
       position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23f4b8c8' stroke-opacity='0.09' stroke-width='1.2'%3E%3Ccircle cx='210' cy='210' r='130' stroke-dasharray='6 8'/%3E%3Ccircle cx='210' cy='210' r='92'/%3E%3Cpath d='M210 55 L224 196 L365 210 L224 224 L210 365 L196 224 L55 210 L196 196 Z'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 420px 420px;
-      animation: bgDrift 28s linear infinite;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%23f4b8c8' stroke-opacity='0.12' stroke-width='1.5'%3E%3Ccircle cx='260' cy='260' r='125'/%3E%3Ccircle cx='260' cy='260' r='108' stroke-dasharray='4 10'/%3E%3Cpath d='M260 155 V260 L328 298' stroke-linecap='round'/%3E%3Cpath d='M0 40 Q130 105 260 40 T520 40' stroke='%23c9a7ff' stroke-opacity='0.14'/%3E%3Cpath d='M90 80 L102 106 L128 118 L102 130 L90 156 L78 130 L52 118 L78 106 Z'/%3E%3Cpath d='M425 360 L435 382 L457 392 L435 402 L425 424 L415 402 L393 392 L415 382 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 520px 520px;
+      animation: nyDrift 34s linear infinite;
     }
-    @keyframes bgDrift {
-      0% { background-position: 0 0; }
-      100% { background-position: 420px 420px; }
-    }
-    .float-emoji {
-      position: fixed; pointer-events: none; z-index: 1; font-size: 1.35rem; opacity: 0.22;
-      animation: floatUp linear infinite;
-      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
-    }
+    @keyframes nyDrift { 0% { background-position: 0 0; } 100% { background-position: 520px 520px; } }
+    .ny-glow { position: fixed; width: 320px; height: 320px; border-radius: 50%; filter: blur(90px); opacity: 0.22; pointer-events: none; z-index: 0; }
+    .ny-glow.one { top: -80px; right: -80px; background: #f472b6; }
+    .ny-glow.two { bottom: -90px; left: -90px; background: #8b5cf6; }
+
+    .float-emoji { position: fixed; pointer-events: none; z-index: 1; font-size: 1.35rem; opacity: 0.24; animation: floatUp linear infinite; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
     @keyframes floatUp {
       0% { transform: translateY(105vh) rotate(0deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.28; }
-      85% { opacity: 0.28; }
+      15% { opacity: 0.3; }
+      85% { opacity: 0.3; }
       100% { transform: translateY(-15vh) rotate(24deg) scale(1.1); opacity: 0; }
     }
     #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
@@ -74,34 +69,18 @@
     @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.4); opacity: 1; } }
 
     .top-actions { display: inline-flex; align-items: center; gap: 6px; }
-    .inbox-btn {
-      background: linear-gradient(135deg, rgba(244,184,200,0.22), rgba(201,167,255,0.18));
-      border: 1px solid var(--border); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 800;
-      padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease;
-    }
+    .inbox-btn { background: linear-gradient(135deg, rgba(244,184,200,0.22), rgba(201,167,255,0.18)); border: 1px solid var(--border); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease; }
     .inbox-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
     .lang-toggle { display: inline-flex; background: rgba(255,255,255,0.1); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
     .lang-toggle button { background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: 0.2s ease; }
     .lang-toggle button.active { background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #1b0d24; }
 
     .hero-year { text-align: center; margin: 2px 0; }
-    .hero-year .eyebrow { font-size: 0.82rem; color: var(--accent); font-weight: 700; letter-spacing: 0.3px; }
-    .hero-year .year-num {
-      font-family: 'Aref Ruqaa', serif; font-size: 3.4rem; line-height: 1.05; font-weight: 700;
-      background: linear-gradient(180deg, #ffffff 0%, #f9c5d5 50%, #c9a7ff 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 8px 24px rgba(244, 184, 200, 0.28));
-      animation: yearFloat 3.6s ease-in-out infinite;
-    }
+    .hero-year .eyebrow { font-size: 0.82rem; color: var(--accent); font-weight: 700; }
+    .hero-year .year-num { font-family: 'Aref Ruqaa', serif; font-size: 3.4rem; line-height: 1.05; font-weight: 700; background: linear-gradient(180deg, #ffffff 0%, #f9c5d5 50%, #c9a7ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: yearFloat 3.6s ease-in-out infinite; }
     @keyframes yearFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
-    .card {
-      background: linear-gradient(160deg, rgba(255,255,255,0.13), rgba(201,167,255,0.06));
-      border: 1px solid var(--border); border-radius: 28px; padding: 24px 18px;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 26px 65px rgba(8, 5, 22, 0.55), inset 0 1px 0 rgba(255,255,255,0.2);
-      animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .card { background: linear-gradient(160deg, rgba(255,255,255,0.13), rgba(201,167,255,0.06)); border: 1px solid var(--border); border-radius: 28px; padding: 24px 18px; backdrop-filter: blur(20px); box-shadow: 0 26px 65px rgba(8, 5, 22, 0.55), inset 0 1px 0 rgba(255,255,255,0.2); animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     h1 { font-family: 'Aref Ruqaa', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 8px; text-align: center; color: #fff; }
@@ -109,59 +88,25 @@
     .subtitle { color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 16px; text-align: center; }
     .owner-banner { text-align: center; margin-bottom: 10px; font-family: 'Aref Ruqaa', serif; font-size: 1.35rem; color: var(--accent); direction: ltr; }
 
-    /* الختم الملكي المزخرف فوك الرسالة */
-    .royal-seal-header {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin: 0 auto 12px; position: relative;
-    }
-    .seal-ring {
-      width: 68px; height: 68px; position: relative; display: flex; align-items: center; justify-content: center;
-      filter: drop-shadow(0 8px 20px rgba(244, 114, 182, 0.35));
-    }
-    .seal-ring svg.spin-svg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      animation: sealSpin 16s linear infinite;
-    }
+    .royal-seal-header { display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .seal-ring { width: 72px; height: 72px; position: relative; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 8px 20px rgba(244, 114, 182, 0.35)); }
+    .seal-ring svg.spin-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: sealSpin 16s linear infinite; }
     @keyframes sealSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .seal-core {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #ff8fb1, #be185d 70%, #500724 100%);
-      border: 1.5px solid rgba(255, 240, 247, 0.85);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #fff5f9; font-weight: 800; font-size: 0.72rem; line-height: 1.05; z-index: 2;
-      animation: sealBreath 2.8s ease-in-out infinite;
-    }
+    .seal-core { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ff8fb1, #be185d 70%, #500724 100%); border: 1.5px solid rgba(255, 240, 247, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff5f9; font-weight: 800; font-size: 0.72rem; line-height: 1.05; z-index: 2; animation: sealBreath 2.8s ease-in-out infinite; }
     @keyframes sealBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
-    .box-bar { display: flex; flex-direction: column; gap: 8px; background: rgba(16,10,30,0.5); border: 1px solid var(--border); border-radius: 20px; padding: 13px; margin-bottom: 14px; }
-    .box-row { display: flex; gap: 8px; }
-    .box-input { flex: 1; background: rgba(255,255,255,0.1); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; color: #fff; font-family: inherit; font-size: 0.9rem; outline: none; }
-    .box-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(244,184,200,0.18); }
-    .box-mini-btn { background: linear-gradient(135deg, rgba(244,184,200,0.28), rgba(201,167,255,0.25)); border: 1px solid var(--accent); color: #fff; border-radius: 13px; padding: 0 13px; font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: transform 0.2s ease; }
-    .box-mini-btn:active { transform: scale(0.96); }
-    .box-hint { font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .shield-badge { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto 12px; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(110, 231, 183, 0.38); color: #a7f3d0; }
 
     .paper-picker { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .paper-picker-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; width: 100%; text-align: center; }
     .paper-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.09); color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.22s ease; }
-    .paper-chip:hover { transform: translateY(-1px); }
-    .paper-chip.active { border-color: var(--accent); background: rgba(244,184,200,0.26); color: #fff; box-shadow: 0 0 16px rgba(244,184,200,0.22); }
+    .paper-chip.active { border-color: var(--accent); background: rgba(244,184,200,0.26); color: #fff; }
     .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.75); }
 
     .wish-wrap { display: flex; justify-content: center; }
-    .wish-pill { padding: 6px 18px; border-radius: 999px; background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #1b0d24; font-size: 0.84rem; font-weight: 800; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(201,167,255,0.25); }
+    .wish-pill { padding: 6px 18px; border-radius: 999px; background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #1b0d24; font-size: 0.84rem; font-weight: 800; margin-bottom: 12px; }
 
-    .letter-paper {
-      position: relative;
-      background: repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--paper-line) 34px), var(--paper-bg);
-      color: var(--paper-ink);
-      border: 1.5px solid rgba(244,184,200,0.85);
-      border-radius: 22px;
-      padding: 18px 16px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 18px 40px rgba(10, 5, 24, 0.35);
-      transition: background 0.35s ease, color 0.35s ease;
-    }
+    .letter-paper { position: relative; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--paper-line) 34px), var(--paper-bg); color: var(--paper-ink); border: 1.5px solid rgba(244,184,200,0.85); border-radius: 22px; padding: 18px 16px 14px; margin-bottom: 14px; }
     .letter-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .sender-corner { flex: 1; max-width: 72%; }
     .sender-corner label { display: block; font-size: 0.74rem; color: var(--paper-accent); font-weight: 800; }
@@ -172,44 +117,44 @@
 
     .seal-stage { display: flex; flex-direction: column; align-items: center; padding: 14px 10px 12px; }
     .envelope-wrap { position: relative; width: 274px; height: 178px; margin: 0 auto 18px; perspective: 950px; }
-    .env-back { position: absolute; inset: 0; background: var(--env-bg); border: 1.5px solid rgba(255,224,236,0.88); border-radius: 16px; box-shadow: 0 18px 36px rgba(0,0,0,0.35); }
+    .env-back { position: absolute; inset: 0; background: var(--env-bg); border: 1.5px solid rgba(255,224,236,0.88); border-radius: 16px; }
     .env-letter-slide { position: absolute; left: 14px; right: 14px; top: 10px; height: 140px; background: var(--paper-bg); border-radius: 10px; padding: 12px; text-align: center; transform: translateY(-78px); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); z-index: 2; }
     .env-letter-slide .mini-name { font-family: 'Aref Ruqaa', serif; color: var(--paper-accent); font-size: 1.15rem; font-weight: 700; }
     .env-letter-slide .mini-line { height: 2px; background: rgba(157,44,94,0.28); margin: 7px auto; width: 82%; }
     .env-pocket { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
     .env-pocket::before { content: ""; position: absolute; inset: 0; border-radius: 16px; background: var(--env-bg); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); filter: brightness(0.95); }
     .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 106px; background: var(--env-flap); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transform: rotateX(170deg); transition: transform 0.85s cubic-bezier(0.22,1,0.36,1) 0.55s; z-index: 4; }
-    .wax-seal { position: absolute; left: 50%; top: 88px; width: 62px; height: 62px; margin-left: -31px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ff7597, #be185d 72%, #500724 100%); border: 2px solid #ffe4ed; color: #fff7fa; font-family: 'Aref Ruqaa', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 5; transform: scale(0) rotate(-25deg); opacity: 0; transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1) 1.2s, opacity 0.3s ease 1.2s; box-shadow: 0 10px 24px rgba(190,24,93,0.5); }
+    .wax-seal { position: absolute; left: 50%; top: 88px; width: 62px; height: 62px; margin-left: -31px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ff7597, #be185d 72%, #500724 100%); border: 2px solid #ffe4ed; color: #fff7fa; font-family: 'Aref Ruqaa', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 5; transform: scale(0) rotate(-25deg); opacity: 0; transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1) 1.2s, opacity 0.3s ease 1.2s; }
     .envelope-wrap.sealed .env-letter-slide { transform: translateY(14px); }
     .envelope-wrap.sealed .env-flap { transform: rotateX(0deg); }
     .envelope-wrap.sealed .wax-seal { transform: scale(1) rotate(0deg); opacity: 1; }
 
-    .btn { width: 100%; border: none; border-radius: 16px; padding: 14px 16px; font-family: inherit; font-size: 1.02rem; font-weight: 800; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.25s ease; }
+    .btn { width: 100%; border: none; border-radius: 16px; padding: 14px 16px; font-family: inherit; font-size: 1.02rem; font-weight: 800; cursor: pointer; transition: transform 0.2s ease; }
     .btn:active { transform: scale(0.97); }
-    .btn-primary { background: linear-gradient(135deg, #f9c5d5 0%, #d8b4fe 55%, #a78bfa 100%); color: #190c24; box-shadow: 0 12px 28px rgba(167, 139, 250, 0.35); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(244, 184, 200, 0.42); }
+    .btn-primary { background: linear-gradient(135deg, #f9c5d5 0%, #d8b4fe 55%, #a78bfa 100%); color: #190c24; }
     .btn-secondary { background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
 
     .msg-item { background: rgba(18,10,34,0.68); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; margin-bottom: 10px; animation: cardIn 0.3s ease; }
     .msg-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
     .msg-text { font-size: 0.95rem; line-height: 1.65; white-space: pre-wrap; }
     .error { color: var(--danger); font-size: 0.84rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #190c24; font-weight: 800; font-size: 0.86rem; padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 99; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #190c24; font-weight: 800; font-size: 0.86rem; padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 99; }
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
     footer { margin-top: auto; padding-top: 18px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; direction: ltr; }
-    .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; transition: transform 0.2s ease, border-color 0.2s ease; }
-    .social-pill:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; }
     .social-pill svg { width: 15px; height: 15px; fill: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="bg-art"></div>
-  <div class="float-emoji" style="left:8%;animation-duration:15s;animation-delay:0s;">✨</div>
-  <div class="float-emoji" style="left:24%;animation-duration:19s;animation-delay:3s;">💌</div>
-  <div class="float-emoji" style="left:48%;animation-duration:17s;animation-delay:6s;">🌸</div>
-  <div class="float-emoji" style="left:72%;animation-duration:21s;animation-delay:2s;">🌙</div>
-  <div class="float-emoji" style="left:88%;animation-duration:16s;animation-delay:5s;">🎆</div>
+  <div class="ny-backdrop"></div>
+  <div class="ny-glow one"></div>
+  <div class="ny-glow two"></div>
+  <div class="float-emoji" style="left:8%;animation-duration:15s;animation-delay:0s;">🎆</div>
+  <div class="float-emoji" style="left:24%;animation-duration:19s;animation-delay:3s;">🥂</div>
+  <div class="float-emoji" style="left:48%;animation-duration:17s;animation-delay:6s;">🕛</div>
+  <div class="float-emoji" style="left:72%;animation-duration:21s;animation-delay:2s;">🎁</div>
+  <div class="float-emoji" style="left:88%;animation-duration:16s;animation-delay:5s;">✨</div>
   <canvas id="fxCanvas"></canvas>
 
   <div class="app">
@@ -222,7 +167,7 @@
     </div>
 
     <div class="hero-year">
-      <div class="eyebrow" data-i18n="eyebrow">✨ ليلة رأس السنة • بداية جديدة 🌙</div>
+      <div class="eyebrow" data-i18n="eyebrow">🎆 ليلة رأس السنة • بداية جديدة 🥂</div>
       <div class="year-num">2027</div>
     </div>
 
@@ -230,23 +175,16 @@
       <div class="royal-seal-header">
         <div class="seal-ring">
           <svg class="spin-svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" fill="none" stroke="#f9c5d5" stroke-width="2" stroke-dasharray="5 6" />
-            <circle cx="50" cy="50" r="38" fill="none" stroke="#c9a7ff" stroke-width="1.2" opacity="0.7" />
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#f9c5d5" stroke-width="2" stroke-dasharray="5 6" />
+            <circle cx="50" cy="50" r="39" fill="none" stroke="#c9a7ff" stroke-width="1.2" opacity="0.7" />
           </svg>
-          <div class="seal-core"><span>2027</span><span>💌</span></div>
+          <div class="seal-core"><span>2027</span><span>🕛</span></div>
         </div>
       </div>
+      <div style="display:flex;justify-content:center;"><div class="shield-badge">🛡️ صندوق خاص مشفّر تلقائياً</div></div>
       <div class="owner-banner">abdullah hikmat</div>
-      <h1 data-i18n="welcomeTitle">أهلاً بك في 2027 🌸</h1>
+      <h1 data-i18n="welcomeTitle">أهلاً بك في 2027 🎆</h1>
       <p class="subtitle" data-i18n="welcomeBody">عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.</p>
-      <div class="box-bar">
-        <div class="box-row">
-          <input id="boxCodeInput" class="box-input" type="text" maxlength="40" placeholder="كود صندوقك الخاص (مثلاً: sara-91)" />
-          <button id="genBoxBtn" class="box-mini-btn" type="button">🎲 توليد كود</button>
-        </div>
-        <button id="copyBoxLinkBtn" class="btn btn-secondary" style="margin-top:0;padding:10px;font-size:0.9rem;" type="button">🔗 نسخ رابط صندوقك الخاص</button>
-        <div id="boxHint" class="box-hint">كل شخص عنده كود/رابط خاص؛ رسائله تبقى يمه بس 🔒</div>
-      </div>
       <button id="startBtn" class="btn btn-primary" data-i18n="startBtn">✍️ اكتب أمنيتك الآن</button>
     </section>
 
@@ -254,14 +192,14 @@
       <div class="royal-seal-header">
         <div class="seal-ring">
           <svg class="spin-svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="44" fill="none" stroke="#f9c5d5" stroke-width="2" stroke-dasharray="5 6" />
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#f9c5d5" stroke-width="2" stroke-dasharray="5 6" />
           </svg>
           <div class="seal-core"><span>ختم</span><span>✨</span></div>
         </div>
       </div>
       <div class="owner-banner">abdullah hikmat</div>
       <h2 data-i18n="composeTitle">أمنيتك لسنة 2027</h2>
-      <p class="subtitle" data-i18n="composeSub">الرسالة راح تروح لصندوق المستلم الحالي فقط.</p>
+      <p class="subtitle" data-i18n="composeSub">تُشفّر الرسالة وتُحفظ في صندوق المستلم فقط.</p>
       <div class="paper-picker">
         <div class="paper-picker-label" data-i18n="paperLabel">🎨 اختر خلفية الورقة</div>
         <div id="paperList" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
@@ -293,13 +231,15 @@
         <h2 data-i18n="sealedTitle">انختمت أمنيتك بنجاح 🎉</h2>
         <p class="subtitle" id="sealedMeta" style="margin-bottom:16px;"></p>
       </div>
-      <button id="shareBtn" class="btn btn-primary" data-i18n="shareNow">📤 مشاركة رابط الصندوق</button>
+      <button id="shareSendLinkBtn" class="btn btn-primary" data-i18n="shareSend">📤 نسخ رابط الإرسال لصندوقك</button>
     </section>
 
     <section id="viewInbox" class="card hidden">
       <h2 data-i18n="inboxTitle">📥 الرسائل الواردة</h2>
       <p class="subtitle" id="inboxStatus"></p>
       <div id="inboxList"></div>
+      <button id="copyInboxLinkBtn" class="btn btn-primary" type="button">🔑 نسخ رابط الوارد السري (لجهاز ثاني)</button>
+      <button id="copySendLinkBtn" class="btn btn-secondary" type="button">📤 نسخ رابط الإرسال (للأصدقاء)</button>
       <button id="backFromInbox" class="btn btn-secondary" type="button" data-i18n="backBtn">↩️ رجوع</button>
     </section>
 
@@ -318,28 +258,66 @@
 
   <script>
     const FIREBASE_DB_URL = 'https://project-1418208528028631322-default-rtdb.firebaseio.com';
-    const DEFAULT_BOX = 'abdullah-hikmat';
 
     const PAPERS = [
       { id: 'rose-silk', ar: 'حرير وردي', ku: 'ئاوریشمی پەمەیی', swatch: '#f9c5d5', bg: 'linear-gradient(165deg, #fff8fa 0%, #f5dce6 100%)', line: 'rgba(157,44,94,0.14)', ink: '#291421', accent: '#9d2c5e', env: 'linear-gradient(145deg, #ffe7ef, #e8bfd1)', flap: 'linear-gradient(180deg, #fff0f5 0%, #dfb0c5 100%)' },
       { id: 'lavender', ar: 'لافندر', ku: 'لاڤێندەر', swatch: '#d8b4fe', bg: 'linear-gradient(165deg, #faf6ff 0%, #e7d8ff 100%)', line: 'rgba(109,40,217,0.14)', ink: '#1e1035', accent: '#6d28d9', env: 'linear-gradient(145deg, #efe6ff, #cbb5f7)', flap: 'linear-gradient(180deg, #f6f0ff 0%, #bfa4f5 100%)' },
-      { id: 'mint', ar: 'نعناعي', ku: 'نەعنایی', swatch: '#99f6e4', bg: 'linear-gradient(165deg, #f3fffd 0%, #ccfBF1 100%)', line: 'rgba(15,118,110,0.14)', ink: '#0d2b28', accent: '#0f766e', env: 'linear-gradient(145deg, #dcfcf6, #9be8dc)', flap: 'linear-gradient(180deg, #ecfffc 0%, #84dcd0 100%)' },
+      { id: 'mint', ar: 'نعناعي', ku: 'نەعنایی', swatch: '#99f6e4', bg: 'linear-gradient(165deg, #f3fffd 0%, #ccfbf1 100%)', line: 'rgba(15,118,110,0.14)', ink: '#0d2b28', accent: '#0f766e', env: 'linear-gradient(145deg, #dcfcf6, #9be8dc)', flap: 'linear-gradient(180deg, #ecfffc 0%, #84dcd0 100%)' },
       { id: 'peach', ar: 'خوخي', ku: 'قۆخی', swatch: '#fed7aa', bg: 'linear-gradient(165deg, #fffaf4 0%, #fde6cf 100%)', line: 'rgba(154,52,18,0.14)', ink: '#2c160d', accent: '#c2410c', env: 'linear-gradient(145deg, #ffefe0, #f5c7a3)', flap: 'linear-gradient(180deg, #fff7ef 0%, #efb88e 100%)' },
       { id: 'velvet', ar: 'مخملي', ku: 'قەدیفەیی', swatch: '#311b4f', bg: 'linear-gradient(165deg, #2b1847 0%, #170d29 100%)', line: 'rgba(244,184,200,0.15)', ink: '#fdf4f9', accent: '#f4b8c8', env: 'linear-gradient(145deg, #3c2261, #22123b)', flap: 'linear-gradient(180deg, #4b2c78 0%, #271542 100%)' }
     ];
 
     const I18N = {
-      ar: { eyebrow: '✨ ليلة رأس السنة • بداية جديدة 🌙', title: 'ميثاق 2027', welcomeTitle: 'أهلاً بك في 2027 🌸', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', composeSub: 'الرسالة راح تروح لصندوق المستلم الحالي فقط.', paperLabel: '🎨 اختر خلفية الورقة', wish: '🌟 أمنية 2027', fromLabel: 'الاسم', senderNamePh: 'اكتب اسمك...', msgPh: 'اكتب أمنيتك لسنة 2027...', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', shareNow: '📤 مشاركة رابط الصندوق', inboxTitle: '📥 الرسائل الواردة', backBtn: '↩️ رجوع', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copied: 'تم نسخ رابط الصندوق الخاص! 🔗', emptyDb: 'هذا الصندوق فارغ حالياً 🕊️' },
-      ku: { eyebrow: '✨ شەوی سەری ساڵ • دەستپێکێکی نوێ 🌙', title: 'پەیمانی 2027', welcomeTitle: 'بەخێربێیت بۆ 2027 🌸', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', composeSub: 'نامەکە تەنها بۆ سندوقی ئێستا دەڕوات.', paperLabel: '🎨 باکگراوندی کاغەز هەڵبژێرە', wish: '🌟 هیوای 2027', fromLabel: 'ناو', senderNamePh: 'ناوت بنووسە...', msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', shareNow: '📤 هاوبەشکردنی لینکی سندوق', inboxTitle: '📥 نامە هاتووەکان', backBtn: '↩️ گەڕانەوە', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copied: 'لینکی سندوقی تایبەت کۆپی کرا! 🔗', emptyDb: 'ئەم سندوقە ئێستا بەتاڵە 🕊️' }
+      ar: { eyebrow: '🎆 ليلة رأس السنة • بداية جديدة 🥂', title: 'ميثاق 2027', welcomeTitle: 'أهلاً بك في 2027 🎆', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', composeSub: 'تُشفّر الرسالة وتُحفظ في صندوق المستلم فقط.', paperLabel: '🎨 اختر خلفية الورقة', wish: '🌟 أمنية 2027', fromLabel: 'الاسم', senderNamePh: 'اكتب اسمك...', msgPh: 'اكتب أمنيتك لسنة 2027...', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', shareSend: '📤 نسخ رابط الإرسال لصندوقك', inboxTitle: '📥 الرسائل الواردة', backBtn: '↩️ رجوع', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copiedSend: 'تم نسخ رابط الإرسال! 📤', copiedInbox: 'تم نسخ رابط الوارد السري! 🔑', emptyDb: 'صندوقك فارغ حالياً 🕊️' },
+      ku: { eyebrow: '🎆 شەوی سەری ساڵ • دەستپێکێکی نوێ 🥂', title: 'پەیمانی 2027', welcomeTitle: 'بەخێربێیت بۆ 2027 🎆', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', composeSub: 'نامەکە کۆد دەکرێت و تەنها لە سندوقی خاوەنەکەیدا دەپارێزرێت.', paperLabel: '🎨 باکگراوندی کاغەز هەڵبژێرە', wish: '🌟 هیوای 2027', fromLabel: 'ناو', senderNamePh: 'ناوت بنووسە...', msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', shareSend: '📤 کۆپیکردنی لینکی ناردن', inboxTitle: '📥 نامە هاتووەکان', backBtn: '↩️ گەڕانەوە', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copiedSend: 'لینکی ناردن کۆپی کرا! 📤', copiedInbox: 'لینکی نهێنی هاتوو کۆپی کرا! 🔑', emptyDb: 'سندوقەکەت ئێستا بەتاڵە 🕊️' }
     };
 
-    const sanitizeBox = (s) => (String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40)) || DEFAULT_BOX;
-    const urlParams = new URLSearchParams(location.search);
-    let boxCode = sanitizeBox(urlParams.get('box') || localStorage.getItem('mithaq_box') || DEFAULT_BOX);
+    const $ = (id) => document.getElementById(id);
+    const cleanKey = (s) => String(s || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+    function genSecretKey() {
+      if (crypto.randomUUID) return (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, '').slice(0, 32);
+      return Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    const params = new URLSearchParams(location.search);
+    const inboxParam = cleanKey(params.get('inbox'));
+    const toParam = cleanKey(params.get('to'));
+
+    let myBoxKey = inboxParam || cleanKey(localStorage.getItem('mithaq_my_box')) || genSecretKey();
+    localStorage.setItem('mithaq_my_box', myBoxKey);
+    const targetBoxKey = toParam || myBoxKey;
+
     let lang = localStorage.getItem('mithaq_lang') || 'ar';
     let paperIdx = Number(localStorage.getItem('mithaq_paper') || 0);
-    let lastPayload = null;
-    const $ = (id) => document.getElementById(id);
+
+    async function deriveKey(boxKey) {
+      const enc = new TextEncoder();
+      const base = await crypto.subtle.importKey('raw', enc.encode(boxKey), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: enc.encode('mithaq-2027-salt'), iterations: 50000, hash: 'SHA-256' },
+        base,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+    async function encryptText(plain, boxKey) {
+      if (!crypto.subtle) return { enc: false, text: plain };
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(boxKey);
+      const buf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plain));
+      const toB64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+      return { enc: true, iv: toB64(iv), ct: toB64(buf) };
+    }
+    async function decryptText(item, boxKey) {
+      if (!item || !item.enc || !crypto.subtle) return item?.text || '';
+      try {
+        const fromB64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+        const key = await deriveKey(boxKey);
+        const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(item.iv) }, key, fromB64(item.ct));
+        return new TextDecoder().decode(buf);
+      } catch { return '🔒 رسالة مشفّرة'; }
+    }
 
     const fx = $('fxCanvas'), fctx = fx.getContext('2d');
     let W = 0, H = 0; const stars = [], sparks = [];
@@ -360,34 +338,29 @@
     })();
 
     function showToast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
-    function boxUrl(code) { const base = location.href.split('?')[0].split('#')[0]; return `${base}?box=${encodeURIComponent(code)}`; }
-    function dbEndpoint(code) { return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes/${encodeURIComponent(code)}/messages.json`; }
-
-    function setBoxCode(code, updateUrl = true) {
-      boxCode = sanitizeBox(code);
-      localStorage.setItem('mithaq_box', boxCode);
-      $('boxCodeInput').value = boxCode;
-      $('boxHint').textContent = `الصندوق الحالي: ${boxCode} 🔒`;
-      if (updateUrl) history.replaceState(null, '', `?box=${encodeURIComponent(boxCode)}`);
-    }
+    function baseUrl() { return location.href.split('?')[0].split('#')[0]; }
+    function sendUrl(key) { return `${baseUrl()}?to=${encodeURIComponent(key)}`; }
+    function inboxUrl(key) { return `${baseUrl()}?inbox=${encodeURIComponent(key)}`; }
+    function dbEndpoint(key) { return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes/${encodeURIComponent(key)}/messages.json`; }
 
     async function saveToCloud(payload) {
       try {
-        await fetch(dbEndpoint(boxCode), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        await fetch(dbEndpoint(targetBoxKey), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       } catch {}
     }
 
     async function loadInbox() {
       const list = $('inboxList'); list.innerHTML = '';
-      $('inboxStatus').textContent = `الصندوق: ${boxCode} ...`;
+      $('inboxStatus').textContent = '...';
       try {
-        const res = await fetch(dbEndpoint(boxCode));
+        const res = await fetch(dbEndpoint(myBoxKey));
         const data = await res.json();
-        const arr = data ? Object.values(data).reverse() : [];
-        $('inboxStatus').textContent = arr.length ? `الصندوق: ${boxCode} (${arr.length})` : `${boxCode} — ${I18N[lang].emptyDb}`;
+        const raw = data ? Object.values(data).reverse() : [];
+        const arr = await Promise.all(raw.map(async (m) => ({ ...m, plainText: await decryptText(m, myBoxKey) })));
+        $('inboxStatus').textContent = arr.length ? `${arr.length}` : I18N[lang].emptyDb;
         renderMessages(arr);
       } catch {
-        $('inboxStatus').textContent = `${boxCode} — ${I18N[lang].emptyDb}`;
+        $('inboxStatus').textContent = I18N[lang].emptyDb;
       }
     }
 
@@ -396,7 +369,7 @@
       const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
       arr.forEach(m => {
         const d = document.createElement('div'); d.className = 'msg-item';
-        d.innerHTML = `<div class="msg-head"><span>💌 ${esc(m.sender)}</span><span>${esc(m.paper || '')} • ${esc(m.dateStr || '')}</span></div><div class="msg-text">${esc(m.text)}</div>`;
+        d.innerHTML = `<div class="msg-head"><span>💌 ${esc(m.sender)}</span><span>${esc(m.dateStr || '')}</span></div><div class="msg-text">${esc(m.plainText)}</div>`;
         list.appendChild(d);
       });
     }
@@ -433,22 +406,11 @@
     }
     function showView(id) { ['viewWelcome', 'viewCompose', 'viewSealed', 'viewInbox'].forEach(v => $(v).classList.toggle('hidden', v !== id)); scrollTo({ top: 0, behavior: 'smooth' }); }
 
-    $('boxCodeInput').oninput = (e) => setBoxCode(e.target.value, false);
-    $('genBoxBtn').onclick = () => {
-      const rand = Math.random().toString(36).slice(2, 8);
-      setBoxCode(`box-${rand}`, true);
-      showToast(`تم توليد صندوق: ${boxCode} ✨`);
-    };
-    $('copyBoxLinkBtn').onclick = async () => {
-      setBoxCode($('boxCodeInput').value, true);
-      try { await navigator.clipboard.writeText(boxUrl(boxCode)); showToast(I18N[lang].copied); } catch {}
-    };
-
     $('btnAr').onclick = () => { lang = 'ar'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
     $('btnKu').onclick = () => { lang = 'ku'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
     $('brandBtn').onclick = () => showView('viewWelcome');
     $('backFromInbox').onclick = () => showView('viewWelcome');
-    $('startBtn').onclick = () => { setBoxCode($('boxCodeInput').value, true); showView('viewCompose'); burstFirework(W * 0.5, H * 0.25, 24); };
+    $('startBtn').onclick = () => { showView('viewCompose'); burstFirework(W * 0.5, H * 0.25, 24); };
     $('msgText').oninput = e => $('charCount').textContent = e.target.value.length;
     $('inboxBtn').onclick = () => { showView('viewInbox'); loadInbox(); };
 
@@ -459,23 +421,28 @@
       $('composeError').classList.add('hidden');
       const paper = PAPERS[paperIdx] || PAPERS[0];
       const dateStr = new Date().toLocaleString(lang === 'ku' ? 'en-GB' : 'ar-IQ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-      lastPayload = { sender, text, wish: I18N[lang].wish, paper: paper.id, dateStr, createdAt: Date.now() };
-      await saveToCloud(lastPayload);
+      const cipher = await encryptText(text, targetBoxKey);
+      const payload = { sender, ...cipher, wish: I18N[lang].wish, paper: paper.id, dateStr, createdAt: Date.now() };
+      await saveToCloud(payload);
       $('envSenderName').textContent = sender;
-      $('sealedMeta').textContent = `${sender} • ${boxCode} • ${dateStr}`;
+      $('sealedMeta').textContent = `${sender} • ${dateStr}`;
       showView('viewSealed');
       const env = $('envelopeWrap'); env.classList.remove('sealed');
       setTimeout(() => { env.classList.add('sealed'); burstFirework(W / 2, H * 0.42, 48); }, 120);
     };
 
-    $('shareBtn').onclick = async () => {
-      const url = boxUrl(boxCode);
-      if (navigator.share) { try { await navigator.share({ title: I18N[lang].title, url }); return; } catch {} }
-      try { await navigator.clipboard.writeText(url); showToast(I18N[lang].copied); } catch {}
+    $('shareSendLinkBtn').onclick = async () => {
+      try { await navigator.clipboard.writeText(sendUrl(myBoxKey)); showToast(I18N[lang].copiedSend); } catch {}
+    };
+    $('copySendLinkBtn').onclick = async () => {
+      try { await navigator.clipboard.writeText(sendUrl(myBoxKey)); showToast(I18N[lang].copiedSend); } catch {}
+    };
+    $('copyInboxLinkBtn').onclick = async () => {
+      try { await navigator.clipboard.writeText(inboxUrl(myBoxKey)); showToast(I18N[lang].copiedInbox); } catch {}
     };
 
-    setBoxCode(boxCode, false);
     applyPaper(); applyLang();
+    if (inboxParam) { showView('viewInbox'); loadInbox(); }
   </script>
 </body>
 </html>
