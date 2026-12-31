@@ -41,6 +41,8 @@
     h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
     h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
     .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; text-align: center; }
+    .quick-link-panel { background: rgba(10,10,14,0.72); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-top: 14px; }
+    .quick-link-label { font-size: 0.76rem; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
     .letter-paper { position: relative; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--paper-line) 34px), linear-gradient(160deg, #1d1b24 0%, #14131a 100%); border: 1px solid rgba(230,195,102,0.35); border-radius: 18px; padding: 18px 16px 14px; margin-bottom: 14px; }
     .letter-paper::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(230,195,102,0.16); border-radius: 12px; pointer-events: none; }
     .letter-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; position: relative; z-index: 2; }
@@ -72,7 +74,8 @@
     .btn-primary { background: linear-gradient(135deg, #f3d77c 0%, #c69a34 100%); color: #111; }
     .btn-secondary { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
-    .link-box { background: rgba(10,10,14,0.85); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.8rem; color: var(--gold); word-break: break-all; direction: ltr; text-align: left; margin: 10px 0; }
+    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 8px; }
+    .link-box { background: rgba(10,10,14,0.85); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; font-size: 0.8rem; color: var(--gold); word-break: break-all; direction: ltr; text-align: left; margin: 6px 0 0; }
     .msg-card { background: rgba(14,13,19,0.85); border: 1px solid rgba(230,195,102,0.2); border-right: 3px solid var(--gold); border-radius: 14px; padding: 13px; margin-top: 10px; }
     .msg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
     .msg-sender { font-family: 'Amiri', 'Vazirmatn', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
@@ -103,6 +106,17 @@
       <div class="field"><input id="ownerName" class="input-box" type="text" maxlength="40" data-i18n-ph="yourNamePh" placeholder="اكتب اسمك هنا..." /></div>
       <div id="homeError" class="error hidden"></div>
       <button id="createLinkBtn" class="btn btn-primary" data-i18n="createBtn">اصنع رابط هديتك</button>
+
+      <div class="quick-link-panel">
+        <div class="quick-link-label" data-i18n="readyLinkLabel">رابطك الجاهز للمشاركة</div>
+        <div id="homeLinkBox" class="link-box"></div>
+        <div class="btn-row-3">
+          <button id="homeCopyBtn" class="btn btn-secondary" style="padding:9px 8px;font-size:0.8rem;" data-i18n="copyLink">نسخ</button>
+          <button id="homeShareBtn" class="btn btn-secondary" style="padding:9px 8px;font-size:0.8rem;" data-i18n="shareNow">مشاركة</button>
+          <button id="homeOpenBtn" class="btn btn-secondary" style="padding:9px 8px;font-size:0.8rem;" data-i18n="openLink">فتح</button>
+        </div>
+      </div>
+
       <div class="btn-row">
         <button id="quickWriteBtn" class="btn btn-secondary" data-i18n="writeNow">اكتب رسالة الآن</button>
         <button id="openMyInboxBtn" class="btn btn-secondary" data-i18n="myInboxBtn">سجل الرسائل</button>
@@ -173,8 +187,8 @@
 
   <script>
     const I18N = {
-      ar: { eyebrow:'ليلة رأس السنة • هدية كلمة', title:'ميثاق 2027', subtitle:'اكتب اسمك واصنع رابط هدية خاصة، حتى أحبابك يختمولك رسالة تبقى محفوظة.', yourNamePh:'اكتب اسمك هنا...', createBtn:'اصنع رابط هديتك', writeNow:'اكتب رسالة الآن', myInboxBtn:'سجل الرسائل', shareTitle:n=>`ميثاق ${n} جاهز للمشاركة`, shareSub:'شارك هذا الرابط أو نزّل صورة الستوري وخلّي الكل يكتبلك كلمة من القلب.', copyLink:'نسخ الرابط', shareNow:'مشاركة', saveStory:'صورة ستوري', previewCompose:'معاينة الرسالة', composeTitle:n=>`رسالة هدية إلى ${n}`, composeSub:'اكتب اسمك بالزاوية وكلمتك بالورقة، وبعدها راح تنسد بمظروف مختوم.', fromLabel:'من', senderNamePh:'اسمك الكريم', msgPh:'اكتب رسالتك أو أمنيتك لسنة 2027...', sendBtn:'ختم وإغلاق الرسالة', sealedTitle:'انختمت رسالتك بنجاح', viralCta:'سوّي ميثاقك الخاص', inboxEmpty:'ماكو رسائل محفوظة بعد.', backHome:'الرجوع للرئيسية', errName:'اكتب اسمك أولاً.', errMsg:'اكتب رسالتك أولاً.', copied:'تم نسخ الرابط!', storySaved:'تم حفظ صورة الستوري!', moods:['أمنية 2027','محبة','امتنان','دعاء'] },
-      ku: { eyebrow:'شەوی سەری ساڵ • دیاریی وشە', title:'پەیمانی 2027', subtitle:'ناوت بنووسە و لینکێکی تایبەت دروست بکە تا ئازیزانت نامەیەکی مۆرکراوت بۆ بنووسن.', yourNamePh:'ناوت لێرە بنووسە...', createBtn:'لینکی دیارییەکەت دروست بکە', writeNow:'ئێستا نامەیەک بنووسە', myInboxBtn:'تۆماری نامەکان', shareTitle:n=>`پەیمانی ${n} ئامادەیە`, shareSub:'ئەم لینکە هاوبەش بکە یان وێنەی ستۆری دابگرە تا هەمووان نامەت بۆ بنووسن.', copyLink:'کۆپیکردنی لینک', shareNow:'هاوبەشکردن', saveStory:'وێنەی ستۆری', previewCompose:'تاقیکردنەوەی نامە', composeTitle:n=>`نامەی دیاری بۆ ${n}`, composeSub:'ناوت لە گۆشەکە و نامەکەت لەسەر کاغەزەکە بنووسە، دواتر دەخرێتە ناو زەرفێکی مۆرکراو.', fromLabel:'لە لایەن', senderNamePh:'ناوی خۆت', msgPh:'نامە یان هیواکانت بۆ ساڵی 2027 بنووسە...', sendBtn:'مۆرکردن و داخستنی نامە', sealedTitle:'نامەکەت بە سەرکەوتوویی مۆرکرا', viralCta:'پەیمانی خۆت دروست بکە', inboxEmpty:'هێشتا هیچ نامەیەک هەڵنەگیراوە.', backHome:'گەڕانەوە بۆ سەرەتا', errName:'تکایە سەرەتا ناوت بنووسە.', errMsg:'تکایە نامەکەت بنووسە.', copied:'لینک کۆپی کرا!', storySaved:'وێنەی ستۆری هەڵگیرا!', moods:['هیوای 2027','خۆشەویستی','سوپاسگوزاری','دوعا'] }
+      ar: { eyebrow:'ليلة رأس السنة • هدية كلمة', title:'ميثاق 2027', subtitle:'اكتب اسمك واصنع رابط هدية خاصة، حتى أحبابك يختمولك رسالة تبقى محفوظة.', yourNamePh:'اكتب اسمك هنا...', createBtn:'اصنع رابط هديتك', readyLinkLabel:'رابطك الجاهز للمشاركة', openLink:'فتح', writeNow:'اكتب رسالة الآن', myInboxBtn:'سجل الرسائل', shareTitle:n=>`ميثاق ${n} جاهز للمشاركة`, shareSub:'شارك هذا الرابط أو نزّل صورة الستوري وخلّي الكل يكتبلك كلمة من القلب.', copyLink:'نسخ', shareNow:'مشاركة', saveStory:'صورة ستوري', previewCompose:'معاينة الرسالة', composeTitle:n=>`رسالة هدية إلى ${n}`, composeSub:'اكتب اسمك بالزاوية وكلمتك بالورقة، وبعدها راح تنسد بمظروف مختوم.', fromLabel:'من', senderNamePh:'اسمك الكريم', msgPh:'اكتب رسالتك أو أمنيتك لسنة 2027...', sendBtn:'ختم وإغلاق الرسالة', sealedTitle:'انختمت رسالتك بنجاح', viralCta:'سوّي ميثاقك الخاص', inboxEmpty:'ماكو رسائل محفوظة بعد.', backHome:'الرجوع للرئيسية', errName:'اكتب اسمك أولاً.', errMsg:'اكتب رسالتك أولاً.', copied:'تم نسخ الرابط!', storySaved:'تم حفظ صورة الستوري!', moods:['أمنية 2027','محبة','امتنان','دعاء'] },
+      ku: { eyebrow:'شەوی سەری ساڵ • دیاریی وشە', title:'پەیمانی 2027', subtitle:'ناوت بنووسە و لینکێکی تایبەت دروست بکە تا ئازیزانت نامەیەکی مۆرکراوت بۆ بنووسن.', yourNamePh:'ناوت لێرە بنووسە...', createBtn:'لینکی دیارییەکەت دروست بکە', readyLinkLabel:'لینکە ئامادەکەت بۆ هاوبەشکردن', openLink:'کردنەوە', writeNow:'ئێستا نامەیەک بنووسە', myInboxBtn:'تۆماری نامەکان', shareTitle:n=>`پەیمانی ${n} ئامادەیە`, shareSub:'ئەم لینکە هاوبەش بکە یان وێنەی ستۆری دابگرە تا هەمووان نامەت بۆ بنووسن.', copyLink:'کۆپی', shareNow:'هاوبەشکردن', saveStory:'وێنەی ستۆری', previewCompose:'تاقیکردنەوەی نامە', composeTitle:n=>`نامەی دیاری بۆ ${n}`, composeSub:'ناوت لە گۆشەکە و نامەکەت لەسەر کاغەزەکە بنووسە، دواتر دەخرێتە ناو زەرفێکی مۆرکراو.', fromLabel:'لە لایەن', senderNamePh:'ناوی خۆت', msgPh:'نامە یان هیواکانت بۆ ساڵی 2027 بنووسە...', sendBtn:'مۆرکردن و داخستنی نامە', sealedTitle:'نامەکەت بە سەرکەوتوویی مۆرکرا', viralCta:'پەیمانی خۆت دروست بکە', inboxEmpty:'هێشتا هیچ نامەیەک هەڵنەگیراوە.', backHome:'گەڕانەوە بۆ سەرەتا', errName:'تکایە سەرەتا ناوت بنووسە.', errMsg:'تکایە نامەکەت بنووسە.', copied:'لینک کۆپی کرا!', storySaved:'وێنەی ستۆری هەڵگیرا!', moods:['هیوای 2027','خۆشەویستی','سوپاسگوزاری','دوعا'] }
     };
     let lang = localStorage.getItem('mithaq_lang') || 'ar', selectedMoodIdx = 0, lastReceipt = null, activeRecipient = '';
     const $ = id => document.getElementById(id);
@@ -187,13 +201,15 @@
     setInterval(()=>burstFirework(W*(0.15+Math.random()*0.7),H*(0.12+Math.random()*0.32),20),3200);
     (function loop(){ fctx.clearRect(0,0,W,H); stars.forEach(s=>{ s.a+=s.d; fctx.fillStyle=`rgba(230,195,102,${0.25+Math.abs(Math.sin(s.a))*0.65})`; fctx.beginPath(); fctx.arc(s.x,s.y,s.r,0,Math.PI*2); fctx.fill(); }); for(let i=sparks.length-1;i>=0;i--){ const p=sparks[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.025; p.life-=p.decay; if(p.life<=0){ sparks.splice(i,1); continue; } fctx.globalAlpha=p.life; fctx.fillStyle=p.color; fctx.beginPath(); fctx.arc(p.x,p.y,1.8,0,Math.PI*2); fctx.fill(); } fctx.globalAlpha=1; requestAnimationFrame(loop); })();
     function showToast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
-    function applyLang(){ const d=I18N[lang]; document.documentElement.lang=lang==='ku'?'ckb':'ar'; document.body.classList.toggle('lang-ku',lang==='ku'); $('btnAr').classList.toggle('active',lang==='ar'); $('btnKu').classList.toggle('active',lang==='ku'); $('brandText').textContent=d.title; document.querySelectorAll('[data-i18n]').forEach(e=>{ const k=e.getAttribute('data-i18n'); if(typeof d[k]==='string') e.textContent=d[k]; }); document.querySelectorAll('[data-i18n-ph]').forEach(e=>{ const k=e.getAttribute('data-i18n-ph'); if(d[k]) e.placeholder=d[k]; }); renderMoods(); $('stampDate').textContent=new Date().toLocaleDateString('en-GB').slice(0,5); }
+    function applyLang(){ const d=I18N[lang]; document.documentElement.lang=lang==='ku'?'ckb':'ar'; document.body.classList.toggle('lang-ku',lang==='ku'); $('btnAr').classList.toggle('active',lang==='ar'); $('btnKu').classList.toggle('active',lang==='ku'); $('brandText').textContent=d.title; document.querySelectorAll('[data-i18n]').forEach(e=>{ const k=e.getAttribute('data-i18n'); if(typeof d[k]==='string') e.textContent=d[k]; }); document.querySelectorAll('[data-i18n-ph]').forEach(e=>{ const k=e.getAttribute('data-i18n-ph'); if(d[k]) e.placeholder=d[k]; }); renderMoods(); $('stampDate').textContent=new Date().toLocaleDateString('en-GB').slice(0,5); syncHomeLinkBox(); }
     function renderMoods(){ const list=$('moodList'); list.innerHTML=''; I18N[lang].moods.forEach((m,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='mood-btn'+(i===selectedMoodIdx?' active':''); b.textContent=m; b.onclick=()=>{ selectedMoodIdx=i; renderMoods(); }; list.appendChild(b); }); $('moodPreview').textContent=I18N[lang].moods[selectedMoodIdx]; }
     function showView(id){ ['viewHome','viewShare','viewCompose','viewSealed','viewInbox'].forEach(v=>$(v).classList.toggle('hidden',v!==id)); scrollTo({top:0,behavior:'smooth'}); }
     const getOwner=()=>localStorage.getItem('mithaq_owner')||'';
     const getMessages=()=>{ try{return JSON.parse(localStorage.getItem('mithaq_messages')||'[]');}catch{return[];} };
     const saveMessages=a=>localStorage.setItem('mithaq_messages',JSON.stringify(a));
-    const buildShareLink=n=>`${location.href.split('?')[0].split('#')[0]}?to=${encodeURIComponent(n)}`;
+    const baseUrl=()=>location.href.split('?')[0].split('#')[0];
+    const buildShareLink=n=>n?`${baseUrl()}?to=${encodeURIComponent(n)}`:baseUrl();
+    function syncHomeLinkBox(){ const n=$('ownerName').value.trim()||getOwner(); $('homeLinkBox').textContent=buildShareLink(n); }
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     async function shareLinkOrText(text,url){ if(navigator.share){ try{await navigator.share({title:I18N[lang].title,text,url});return;}catch{} } try{await navigator.clipboard.writeText(url||text);showToast(I18N[lang].copied);}catch{} }
     function downloadStoryCard({title,mainText,sender,mood,dateStr,seq}){
@@ -218,8 +234,12 @@
     $('brandBtn').onclick=()=>showView('viewHome');
     $('backHomeBtn').onclick=()=>showView('viewHome');
     $('makeOwnBtn').onclick=()=>{history.replaceState({},'',location.pathname);showView('viewHome');};
+    $('ownerName').oninput=syncHomeLinkBox;
     $('msgText').oninput=e=>$('charCount').textContent=e.target.value.length;
-    $('createLinkBtn').onclick=()=>{ const n=$('ownerName').value.trim(); if(!n){$('homeError').textContent=I18N[lang].errName;$('homeError').classList.remove('hidden');return;} $('homeError').classList.add('hidden'); localStorage.setItem('mithaq_owner',n); activeRecipient=n; $('shareHeading').textContent=I18N[lang].shareTitle(n); $('shareLinkBox').textContent=buildShareLink(n); showView('viewShare'); };
+    $('createLinkBtn').onclick=()=>{ const n=$('ownerName').value.trim(); if(!n){$('homeError').textContent=I18N[lang].errName;$('homeError').classList.remove('hidden');return;} $('homeError').classList.add('hidden'); localStorage.setItem('mithaq_owner',n); activeRecipient=n; syncHomeLinkBox(); $('shareHeading').textContent=I18N[lang].shareTitle(n); $('shareLinkBox').textContent=buildShareLink(n); showView('viewShare'); };
+    $('homeCopyBtn').onclick=async()=>{ try{await navigator.clipboard.writeText($('homeLinkBox').textContent);}catch{} showToast(I18N[lang].copied); };
+    $('homeShareBtn').onclick=()=>shareLinkOrText(I18N[lang].subtitle,$('homeLinkBox').textContent);
+    $('homeOpenBtn').onclick=()=>location.href=$('homeLinkBox').textContent;
     $('quickWriteBtn').onclick=()=>{ activeRecipient=$('ownerName').value.trim()||getOwner()||'2027'; $('composeHeading').textContent=I18N[lang].composeTitle(activeRecipient); showView('viewCompose'); };
     $('copyShareBtn').onclick=async()=>{ try{await navigator.clipboard.writeText($('shareLinkBox').textContent);}catch{} showToast(I18N[lang].copied); };
     $('nativeShareBtn').onclick=()=>shareLinkOrText(I18N[lang].subtitle,$('shareLinkBox').textContent);
@@ -232,6 +252,7 @@
     applyLang();
     const toParam=new URLSearchParams(location.search).get('to');
     if(toParam){activeRecipient=toParam;$('composeHeading').textContent=I18N[lang].composeTitle(toParam);showView('viewCompose');}else if(getOwner())$('ownerName').value=getOwner();
+    syncHomeLinkBox();
   </script>
 </body>
 </html>
