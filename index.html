@@ -63,14 +63,13 @@
 
     .app { position: relative; z-index: 3; width: 100%; max-width: 468px; display: flex; flex-direction: column; gap: 16px; min-height: calc(100vh - 52px); }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 4px; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); cursor: pointer; transition: transform 0.25s ease; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); cursor: pointer; transition: transform 0.25s ease; user-select: none; }
     .brand:hover { transform: scale(1.03); }
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 16px var(--accent); animation: pulse 2.2s infinite ease-in-out; }
     @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.4); opacity: 1; } }
 
     .top-actions { display: inline-flex; align-items: center; gap: 6px; }
     .inbox-btn { background: linear-gradient(135deg, rgba(244,184,200,0.22), rgba(201,167,255,0.18)); border: 1px solid var(--border); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease; }
-    .inbox-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
     .lang-toggle { display: inline-flex; background: rgba(255,255,255,0.1); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
     .lang-toggle button { background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: 0.2s ease; }
     .lang-toggle button.active { background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #1b0d24; }
@@ -84,7 +83,7 @@
     @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     h1 { font-family: 'Aref Ruqaa', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 8px; text-align: center; color: #fff; }
-    h2 { font-family: 'Aref Ruqaa', serif; font-size: 1.45rem; font-weight: 700; margin-bottom: 6px; text-align: center; color: #fff; user-select: none; cursor: pointer; }
+    h2 { font-family: 'Aref Ruqaa', serif; font-size: 1.45rem; font-weight: 700; margin-bottom: 6px; text-align: center; color: #fff; }
     .subtitle { color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 16px; text-align: center; }
     .owner-banner { text-align: center; margin-bottom: 10px; font-family: 'Aref Ruqaa', serif; font-size: 1.35rem; color: var(--accent); direction: ltr; }
 
@@ -133,6 +132,9 @@
     .btn-secondary { background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
 
     .empty-box { text-align: center; padding: 26px 14px; border: 1px dashed var(--border); border-radius: 18px; color: var(--muted); font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+    .box-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+    .box-tab { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .box-tab.active { background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #190c24; border-color: transparent; }
     .msg-item { background: rgba(18,10,34,0.68); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; margin-bottom: 10px; animation: cardIn 0.3s ease; }
     .msg-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--accent); font-weight: 800; margin-bottom: 5px; gap: 8px; }
     .msg-text { font-size: 0.95rem; line-height: 1.65; white-space: pre-wrap; }
@@ -237,7 +239,8 @@
     </section>
 
     <section id="viewInbox" class="card hidden">
-      <h2 id="inboxTitleEl" data-i18n="inboxTitle">📥 الوارد</h2>
+      <h2 data-i18n="inboxTitle">📥 الوارد</h2>
+      <div id="boxTabs" class="box-tabs hidden"></div>
       <div id="inboxList"></div>
       <button id="inboxShareBtn" class="btn btn-primary" type="button" data-i18n="sendFriend">📤 أرسله للصديق</button>
       <button id="backFromInbox" class="btn btn-secondary" type="button" data-i18n="backBtn">↩️ رجوع</button>
@@ -268,7 +271,6 @@
 
   <script>
     const FIREBASE_DB_URL = 'https://project-1418208528028631322-default-rtdb.firebaseio.com';
-    const SHARED_BOX_KEY = 'mithaq-2027-main';
     const SECRET_VAULT_CODE = 'wwe';
 
     const PAPERS = [
@@ -280,20 +282,28 @@
     ];
 
     const I18N = {
-      ar: { eyebrow: '🎆 ليلة رأس السنة • بداية جديدة 🥂', title: 'ميثاق 2027', welcomeTitle: 'أهلاً بك في 2027 🎆', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', paperLabel: '🎨 اختر خلفية الورقة', wish: '🌟 أمنية 2027', fromLabel: 'الاسم', senderNamePh: 'اكتب اسمك...', msgPh: 'اكتب أمنيتك لسنة 2027...', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', sendFriend: '📤 أرسله للصديق', inboxTitle: '📥 الوارد', backBtn: '↩️ رجوع', emptyBox: 'فارغ', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copied: 'تم نسخ الرابط! 📤' },
-      ku: { eyebrow: '🎆 شەوی سەری ساڵ • دەستپێکێکی نوێ 🥂', title: 'پەیمانی 2027', welcomeTitle: 'بەخێربێیت بۆ 2027 🎆', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', paperLabel: '🎨 باکگراوندی کاغەز هەڵبژێرە', wish: '🌟 هیوای 2027', fromLabel: 'ناو', senderNamePh: 'ناوت بنووسە...', msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', sendFriend: '📤 بینێرە بۆ هاوڕێکەت', inboxTitle: '📥 هاتوو', backBtn: '↩️ گەڕانەوە', emptyBox: 'بەتاڵە', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copied: 'لینک کۆپی کرا! 📤' }
+      ar: { eyebrow: '🎆 ليلة رأس السنة • بداية جديدة 🥂', title: 'ميثاق 2027', welcomeTitle: 'أهلاً بك في 2027 🎆', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', paperLabel: '🎨 اختر خلفية الورقة', wish: '🌟 أمنية 2027', fromLabel: 'الاسم', senderNamePh: 'اكتب اسمك...', msgPh: 'اكتب أمنيتك لسنة 2027...', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', sendFriend: '📤 أرسله للصديق', inboxTitle: '📥 الوارد', backBtn: '↩️ رجوع', emptyBox: 'فارغ', allBoxes: 'الكل', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copied: 'تم نسخ الرابط! 📤' },
+      ku: { eyebrow: '🎆 شەوی سەری ساڵ • دەستپێکێکی نوێ 🥂', title: 'پەیمانی 2027', welcomeTitle: 'بەخێربێیت بۆ 2027 🎆', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', paperLabel: '🎨 باکگراوندی کاغەز هەڵبژێرە', wish: '🌟 هیوای 2027', fromLabel: 'ناو', senderNamePh: 'ناوت بنووسە...', msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', sendFriend: '📤 بینێرە بۆ هاوڕێکەت', inboxTitle: '📥 هاتوو', backBtn: '↩️ گەڕانەوە', emptyBox: 'بەتاڵە', allBoxes: 'هەموو', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copied: 'لینک کۆپی کرا! 📤' }
     };
 
     const $ = (id) => document.getElementById(id);
     const cleanKey = (s) => String(s || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    function genBoxKey() {
+      if (crypto.randomUUID) return 'box-' + crypto.randomUUID().replace(/-/g, '').slice(0, 12);
+      return 'box-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+    }
 
     const params = new URLSearchParams(location.search);
-    const activeBoxKey = cleanKey(params.get('box') || params.get('to')) || SHARED_BOX_KEY;
+    const urlBox = cleanKey(params.get('box') || params.get('to'));
+    let myBoxKey = urlBox || cleanKey(localStorage.getItem('mithaq_my_box')) || genBoxKey();
+    localStorage.setItem('mithaq_my_box', myBoxKey);
 
     let lang = localStorage.getItem('mithaq_lang') || 'ar';
     let paperIdx = Number(localStorage.getItem('mithaq_paper') || 0);
     let vaultUnlocked = false;
+    let selectedVaultBox = '__ALL__';
+    let allBoxesCache = {};
     let tapCount = 0;
     let tapTimer = null;
 
@@ -316,57 +326,77 @@
     })();
 
     function showToast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
-    function shareUrl() { return activeBoxKey === SHARED_BOX_KEY ? `${location.origin}${location.pathname}` : `${location.origin}${location.pathname}?box=${encodeURIComponent(activeBoxKey)}`; }
+    function shareUrl() { return `${location.origin}${location.pathname}?box=${encodeURIComponent(myBoxKey)}`; }
     function dbBoxUrl(key) { return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes/${encodeURIComponent(key)}/messages.json`; }
 
     async function saveToCloud(payload) {
       try {
-        await fetch(dbBoxUrl(activeBoxKey), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        await fetch(dbBoxUrl(myBoxKey), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       } catch {}
     }
 
-    async function fetchAllBoxesMessages() {
-      const all = [];
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes.json`);
-        const boxes = await res.json();
-        if (!boxes || typeof boxes !== 'object') return all;
-        for (const [boxName, boxData] of Object.entries(boxes)) {
-          const msgs = boxData && boxData.messages ? Object.values(boxData.messages) : [];
-          for (const m of msgs) {
-            if (m && typeof m === 'object') all.push({ ...m, _box: boxName });
-          }
+    function renderMessagesList(arr, showBoxName) {
+      const list = $('inboxList');
+      if (!arr.length) {
+        list.innerHTML = `<div class="empty-box">${I18N[lang].emptyBox}</div>`;
+        return;
+      }
+      list.innerHTML = arr.map(m => `
+        <div class="msg-item">
+          <div class="msg-head"><span>💌 ${esc(m.sender)}${showBoxName ? ` • <small style="opacity:.75">${esc(m._box || '')}</small>` : ''}</span><span>${esc(m.dateStr || '')}</span></div>
+          <div class="msg-text">${esc(m.text || '')}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderVaultTabs() {
+      const tabs = $('boxTabs');
+      const names = Object.keys(allBoxesCache);
+      tabs.classList.remove('hidden');
+      const allBtn = `<button type="button" class="box-tab ${selectedVaultBox === '__ALL__' ? 'active' : ''}" data-box="__ALL__">${I18N[lang].allBoxes}</button>`;
+      const boxBtns = names.map(name => `<button type="button" class="box-tab ${selectedVaultBox === name ? 'active' : ''}" data-box="${esc(name)}">${esc(name)}</button>`).join('');
+      tabs.innerHTML = allBtn + boxBtns;
+      tabs.querySelectorAll('.box-tab').forEach(btn => {
+        btn.onclick = () => {
+          selectedVaultBox = btn.getAttribute('data-box');
+          renderVaultTabs();
+          applyVaultFilter();
+        };
+      });
+    }
+
+    function applyVaultFilter() {
+      const rows = [];
+      for (const [boxName, boxData] of Object.entries(allBoxesCache)) {
+        if (selectedVaultBox !== '__ALL__' && selectedVaultBox !== boxName) continue;
+        const msgs = boxData && boxData.messages ? Object.values(boxData.messages) : [];
+        for (const m of msgs) {
+          if (m && typeof m === 'object') rows.push({ ...m, _box: boxName });
         }
-        all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      } catch {}
-      return all;
+      }
+      rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderMessagesList(rows, true);
     }
 
     async function loadInbox() {
       const list = $('inboxList');
       list.innerHTML = `<div class="empty-box">${I18N[lang].emptyBox}</div>`;
+      if (vaultUnlocked) {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes.json`);
+          const boxes = await res.json();
+          allBoxesCache = boxes && typeof boxes === 'object' ? boxes : {};
+          renderVaultTabs();
+          applyVaultFilter();
+        } catch {}
+        return;
+      }
+      $('boxTabs').classList.add('hidden');
       try {
-        if (vaultUnlocked) {
-          const arr = await fetchAllBoxesMessages();
-          if (!arr.length) return;
-          list.innerHTML = arr.map(m => `
-            <div class="msg-item">
-              <div class="msg-head"><span>💌 ${esc(m.sender)}</span><span>${esc(m.dateStr || '')}</span></div>
-              <div class="msg-text">${esc(m.text || '')}</div>
-            </div>
-          `).join('');
-          return;
-        }
-        const res = await fetch(dbBoxUrl(activeBoxKey));
+        const res = await fetch(dbBoxUrl(myBoxKey));
         const data = await res.json();
         const arr = data ? Object.values(data).reverse() : [];
-        if (!arr.length) return;
-        list.innerHTML = arr.map(m => `
-          <div class="msg-item">
-            <div class="msg-head"><span>💌 ${esc(m.sender)}</span><span>${esc(m.dateStr || '')}</span></div>
-            <div class="msg-text">${esc(m.text || '')}</div>
-          </div>
-        `).join('');
+        renderMessagesList(arr, false);
       } catch {}
     }
 
@@ -399,6 +429,7 @@
       $('wishBadge').textContent = d.wish; $('wishFooter').textContent = d.wish;
       $('stampDate').textContent = new Date().toLocaleDateString('en-GB').slice(0, 5);
       renderPapers();
+      if (vaultUnlocked) renderVaultTabs();
     }
     function showView(id) { ['viewWelcome', 'viewCompose', 'viewSealed', 'viewInbox'].forEach(v => $(v).classList.toggle('hidden', v !== id)); scrollTo({ top: 0, behavior: 'smooth' }); }
 
@@ -416,13 +447,15 @@
       setTimeout(() => $('vaultCodeInput').focus(), 50);
     }
 
-    $('inboxTitleEl').onclick = () => {
+    $('brandBtn').onclick = () => {
       tapCount++;
       clearTimeout(tapTimer);
       tapTimer = setTimeout(() => { tapCount = 0; }, 1600);
       if (tapCount >= 5) {
         tapCount = 0;
         openVaultPrompt();
+      } else {
+        showView('viewWelcome');
       }
     };
 
@@ -430,6 +463,7 @@
     $('vaultEnterBtn').onclick = () => {
       if ($('vaultCodeInput').value.trim().toLowerCase() === SECRET_VAULT_CODE) {
         vaultUnlocked = true;
+        selectedVaultBox = '__ALL__';
         $('vaultModal').classList.add('hidden');
         showView('viewInbox');
         loadInbox();
@@ -440,7 +474,6 @@
 
     $('btnAr').onclick = () => { lang = 'ar'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
     $('btnKu').onclick = () => { lang = 'ku'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
-    $('brandBtn').onclick = () => showView('viewWelcome');
     $('backFromInbox').onclick = () => showView('viewWelcome');
     $('startBtn').onclick = () => { showView('viewCompose'); burstFirework(W * 0.5, H * 0.25, 24); };
     $('msgText').oninput = e => $('charCount').textContent = e.target.value.length;
