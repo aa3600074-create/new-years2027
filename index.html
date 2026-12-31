@@ -10,13 +10,16 @@
   <style>
     :root {
       --gold: #ffd97d;
-      --gold-soft: rgba(255, 217, 125, 0.18);
       --border: rgba(255, 224, 150, 0.34);
-      --paper-line: rgba(120, 82, 48, 0.14);
       --text: #fff9ee;
       --muted: #e6dcf5;
-      --ink: #241914;
       --danger: #ff7b7b;
+      --paper-bg: linear-gradient(165deg, #fffaf0 0%, #f6ebd4 100%);
+      --paper-line: rgba(120, 82, 48, 0.14);
+      --paper-ink: #241914;
+      --paper-accent: #8c5a18;
+      --env-bg: linear-gradient(145deg, #fff5dc, #e9cfa0);
+      --env-flap: linear-gradient(180deg, #fff4d6 0%, #e5c68f 100%);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -66,52 +69,116 @@
     @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; text-align: center; color: #fff; }
     h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; text-align: center; color: #fff; }
-    .subtitle { color: var(--muted); font-size: 0.94rem; line-height: 1.7; margin-bottom: 18px; text-align: center; }
+    .subtitle { color: var(--muted); font-size: 0.94rem; line-height: 1.7; margin-bottom: 16px; text-align: center; }
+
+    .owner-banner {
+      text-align: center;
+      margin-bottom: 10px;
+      font-family: 'Amiri', serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      direction: ltr;
+      text-shadow: 0 2px 14px rgba(255, 217, 125, 0.32);
+    }
+
+    .paper-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .paper-picker-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      width: 100%;
+      text-align: center;
+    }
+    .paper-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .paper-chip.active {
+      border-color: var(--gold);
+      background: rgba(255, 217, 125, 0.24);
+      color: var(--gold);
+    }
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+
+    .wish-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe7a3, #e0a938);
+      color: #1d1408;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin: 0 auto 12px;
+    }
+    .wish-wrap { display: flex; justify-content: center; }
 
     .letter-paper {
       position: relative;
       background:
         repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--paper-line) 34px),
-        linear-gradient(165deg, #fffaf0 0%, #f6ebd4 100%);
-      color: var(--ink);
-      border: 1px solid rgba(255, 220, 140, 0.7);
+        var(--paper-bg);
+      color: var(--paper-ink);
+      border: 1.5px solid rgba(255, 224, 150, 0.78);
       border-radius: 20px;
       padding: 18px 16px 14px;
       margin-bottom: 14px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      transition: background 0.3s ease, color 0.3s ease;
     }
     .letter-paper::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(154, 108, 42, 0.25); border-radius: 14px; pointer-events: none; }
     .letter-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; position: relative; z-index: 2; }
     .sender-corner { flex: 1; max-width: 72%; }
-    .sender-corner label { display: block; font-size: 0.72rem; color: #8c5a18; margin-bottom: 2px; font-weight: 800; }
+    .sender-corner label { display: block; font-size: 0.72rem; color: var(--paper-accent); margin-bottom: 2px; font-weight: 800; }
     .sender-corner input {
       width: 100%; background: transparent; border: none; border-bottom: 1.5px dashed rgba(140, 90, 24, 0.5);
-      color: #3a1f0d; font-family: 'Amiri', 'Vazirmatn', serif; font-size: 1.28rem; font-weight: 700;
+      color: var(--paper-ink); font-family: 'Amiri', 'Vazirmatn', serif; font-size: 1.28rem; font-weight: 700;
       padding: 2px 2px 4px; outline: none;
     }
     .stamp {
-      border: 1.5px solid rgba(140, 90, 24, 0.5); color: #7a4c10; border-radius: 11px;
-      padding: 4px 9px; font-size: 0.68rem; font-weight: 800; text-align: center; background: rgba(255, 215, 120, 0.35);
+      border: 1.5px solid rgba(140, 90, 24, 0.5); color: var(--paper-accent); border-radius: 11px;
+      padding: 4px 9px; font-size: 0.68rem; font-weight: 800; text-align: center; background: rgba(255, 255, 255, 0.42);
     }
     .letter-body textarea {
       position: relative; z-index: 2; width: 100%; min-height: 165px; background: transparent; border: none;
-      color: var(--ink); font-family: inherit; font-size: 0.98rem; line-height: 34px; resize: none; outline: none;
+      color: var(--paper-ink); font-family: inherit; font-size: 0.98rem; line-height: 34px; resize: none; outline: none;
     }
-    .letter-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.74rem; color: #6e553b; position: relative; z-index: 2; font-weight: 700; }
+    .letter-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.74rem; color: var(--paper-accent); position: relative; z-index: 2; font-weight: 700; }
 
-    .moods { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; justify-content: center; }
-    .mood-btn { background: rgba(255,255,255,0.12); border: 1px solid var(--border); color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
-    .mood-btn.active { background: linear-gradient(135deg, #ffe7a3, #e0a938); color: #1d1408; border-color: transparent; }
-
-    .seal-stage { display: flex; flex-direction: column; align-items: center; padding: 20px 10px 12px; }
+    .seal-stage { display: flex; flex-direction: column; align-items: center; padding: 14px 10px 12px; }
     .envelope-wrap { position: relative; width: 270px; height: 175px; margin: 0 auto 18px; perspective: 900px; }
-    .env-back { position: absolute; inset: 0; background: linear-gradient(145deg, #fff5dc, #e9cfa0); border: 1.5px solid rgba(255,224,150,0.85); border-radius: 14px; overflow: hidden; }
-    .env-letter-slide { position: absolute; left: 14px; right: 14px; top: 10px; height: 140px; background: #fffdf8; border: 1px solid rgba(160,115,45,0.35); border-radius: 8px; padding: 12px; text-align: center; transform: translateY(-78px); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); z-index: 2; }
-    .env-letter-slide .mini-name { font-family: 'Amiri', serif; color: #7a4c10; font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
-    .env-letter-slide .mini-line { height: 2px; background: rgba(140,90,24,0.28); margin: 7px auto; width: 82%; }
+    .env-back { position: absolute; inset: 0; background: var(--env-bg); border: 1.5px solid rgba(255,224,150,0.85); border-radius: 14px; overflow: hidden; }
+    .env-letter-slide { position: absolute; left: 14px; right: 14px; top: 10px; height: 140px; background: var(--paper-bg); border: 1px solid rgba(160,115,45,0.35); border-radius: 8px; padding: 12px; text-align: center; transform: translateY(-78px); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); z-index: 2; }
+    .env-letter-slide .mini-name { font-family: 'Amiri', serif; color: var(--paper-accent); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .env-letter-slide .mini-line { height: 2px; background: rgba(140,90,24,0.3); margin: 7px auto; width: 82%; }
     .env-pocket { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-    .env-pocket::before { content: ""; position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(160deg, #f7e6c2 0%, #dfc088 100%); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
-    .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 105px; background: linear-gradient(180deg, #fff4d6 0%, #e5c68f 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transform: rotateX(170deg); transition: transform 0.85s cubic-bezier(0.22,1,0.36,1) 0.55s; z-index: 4; }
+    .env-pocket::before { content: ""; position: absolute; inset: 0; border-radius: 14px; background: var(--env-bg); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); filter: brightness(0.95); }
+    .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 105px; background: var(--env-flap); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transform: rotateX(170deg); transition: transform 0.85s cubic-bezier(0.22,1,0.36,1) 0.55s; z-index: 4; }
     .wax-seal {
       position: absolute; left: 50%; top: 86px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #e04358, #9c1a2c 72%, #620d19 100%);
@@ -168,6 +235,7 @@
 
     <!-- Step 1: Welcome Words -->
     <section id="viewWelcome" class="card">
+      <div class="owner-banner">abdullah hikmat</div>
       <h1 data-i18n="welcomeTitle">أهلاً بك في 2027</h1>
       <p class="subtitle" data-i18n="welcomeBody">عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بكلمة صادقة تبقى محفوظة في مظروفٍ مختوم.</p>
       <button id="startBtn" class="btn btn-primary" data-i18n="startBtn">اكتب رسالتك الآن</button>
@@ -175,9 +243,17 @@
 
     <!-- Step 2: Gift Letter (Name in Corner + Message) -->
     <section id="viewCompose" class="card hidden">
+      <div class="owner-banner">abdullah hikmat</div>
       <h2 data-i18n="composeTitle">ميثاقك لسنة 2027</h2>
       <p class="subtitle" data-i18n="composeSub">اكتب اسمك بالزاوية وكلمتك بالورقة، وبعدها راح تنسد بمظروف مختوم.</p>
-      <div class="moods" id="moodList"></div>
+
+      <div class="paper-picker">
+        <div class="paper-picker-label" data-i18n="paperLabel">اختر خلفية الورقة</div>
+        <div id="paperList" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
+      </div>
+
+      <div class="wish-wrap"><div class="wish-pill" id="wishBadge">أمنية 2027</div></div>
+
       <div class="letter-paper">
         <div class="letter-top">
           <div class="sender-corner">
@@ -187,10 +263,10 @@
           <div class="stamp">2027<br /><span id="stampDate"></span></div>
         </div>
         <div class="letter-body">
-          <textarea id="msgText" maxlength="450" data-i18n-ph="msgPh" placeholder="اكتب رسالتك أو أمنيتك لسنة 2027..."></textarea>
+          <textarea id="msgText" maxlength="450" data-i18n-ph="msgPh" placeholder="اكتب أمنيتك لسنة 2027..."></textarea>
         </div>
         <div class="letter-footer">
-          <span id="moodPreview"></span>
+          <span id="wishFooter">أمنية 2027</span>
           <span><span id="charCount">0</span> / 450</span>
         </div>
       </div>
@@ -200,6 +276,7 @@
 
     <!-- Step 3: Sealed Envelope + Share Only -->
     <section id="viewSealed" class="card hidden">
+      <div class="owner-banner">abdullah hikmat</div>
       <div class="seal-stage">
         <div class="envelope-wrap" id="envelopeWrap">
           <div class="env-back"></div>
@@ -233,49 +310,59 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    const PAPERS = [
+      { id: 'cream', ar: 'كريمي', ku: 'کرێمی', swatch: '#f6ebd4', bg: 'linear-gradient(165deg, #fffaf0 0%, #f6ebd4 100%)', line: 'rgba(120, 82, 48, 0.14)', ink: '#241914', accent: '#8c5a18', env: 'linear-gradient(145deg, #fff5dc, #e9cfa0)', flap: 'linear-gradient(180deg, #fff4d6 0%, #e5c68f 100%)' },
+      { id: 'rose', ar: 'وردي', ku: 'پەمەیی', swatch: '#ffd9e6', bg: 'linear-gradient(165deg, #fff3f7 0%, #ffd9e6 100%)', line: 'rgba(155, 65, 105, 0.14)', ink: '#321422', accent: '#9e3b67', env: 'linear-gradient(145deg, #ffe5ee, #f2bfd2)', flap: 'linear-gradient(180deg, #ffebf2 0%, #eab2c6 100%)' },
+      { id: 'sky', ar: 'سماوي', ku: 'ئاسمانی', swatch: '#d8eefc', bg: 'linear-gradient(165deg, #f3faff 0%, #d8eefc 100%)', line: 'rgba(42, 95, 145, 0.14)', ink: '#12263a', accent: '#256196', env: 'linear-gradient(145deg, #e2f2fc, #b8daf0)', flap: 'linear-gradient(180deg, #edf7fe 0%, #aecfe7 100%)' },
+      { id: 'gold', ar: 'ذهبي', ku: 'زێڕین', swatch: '#f5dc95', bg: 'linear-gradient(165deg, #fff8de 0%, #f2d482 100%)', line: 'rgba(125, 86, 18, 0.16)', ink: '#2b1d07', accent: '#8a5a0d', env: 'linear-gradient(145deg, #fae8b1, #dfba5b)', flap: 'linear-gradient(180deg, #fff0c2 0%, #d6ad49 100%)' },
+      { id: 'night', ar: 'ليلي', ku: 'شەوانە', swatch: '#2b2d58', bg: 'linear-gradient(165deg, #252850 0%, #171936 100%)', line: 'rgba(255, 224, 150, 0.14)', ink: '#fff6df', accent: '#ffd97d', env: 'linear-gradient(145deg, #35396e, #1f2247)', flap: 'linear-gradient(180deg, #424785 0%, #242854 100%)' }
+    ];
+
     const I18N = {
       ar: {
         eyebrow: 'ليلة رأس السنة • بداية جديدة',
         title: 'ميثاق 2027',
         welcomeTitle: 'أهلاً بك في 2027',
-        welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بكلمة صادقة تبقى محفوظة في مظروفٍ مختوم.',
-        startBtn: 'اكتب رسالتك الآن',
-        composeTitle: 'ميثاقك لسنة 2027',
-        composeSub: 'اكتب اسمك بالزاوية وكلمتك بالورقة، وبعدها راح تنسد بمظروف مختوم.',
+        welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.',
+        startBtn: 'اكتب أمنيتك الآن',
+        composeTitle: 'أمنيتك لسنة 2027',
+        composeSub: 'اختر خلفية الورقة واكتب اسمك بالزاوية وأمنيتك، وبعدها راح تنسد بمظروف مختوم.',
+        paperLabel: 'اختر خلفية الورقة',
+        wish: 'أمنية 2027',
         fromLabel: 'الاسم',
         senderNamePh: 'اكتب اسمك...',
-        msgPh: 'اكتب رسالتك أو أمنيتك لسنة 2027...',
+        msgPh: 'اكتب أمنيتك لسنة 2027...',
         sendBtn: 'ختم وإغلاق الرسالة',
-        sealedTitle: 'انختمت رسالتك بنجاح',
+        sealedTitle: 'انختمت أمنيتك بنجاح',
         shareNow: 'مشاركة',
         errName: 'اكتب اسمك أولاً.',
-        errMsg: 'اكتب رسالتك أولاً.',
-        copied: 'تم نسخ الرابط للمشاركة!',
-        moods: ['أمنية 2027', 'محبة', 'امتنان', 'دعاء']
+        errMsg: 'اكتب أمنيتك أولاً.',
+        copied: 'تم نسخ الرابط للمشاركة!'
       },
       ku: {
         eyebrow: 'شەوی سەری ساڵ • دەستپێکێکی نوێ',
         title: 'پەیمانی 2027',
         welcomeTitle: 'بەخێربێیت بۆ 2027',
-        welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە وشەیەکی جوان لەناو زەرفێکی مۆرکراودا.',
-        startBtn: 'ئێستا نامەکەت بنووسە',
-        composeTitle: 'پەیمانت بۆ ساڵی 2027',
-        composeSub: 'ناوت لە گۆشەکە و نامەکەت لەسەر کاغەزەکە بنووسە، دواتر دەخرێتە ناو زەرفێکی مۆرکراو.',
+        welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.',
+        startBtn: 'ئێستا هیواکەت بنووسە',
+        composeTitle: 'هیوای 2027',
+        composeSub: 'باکگراوندی کاغەز هەڵبژێرە و ناوت لە گۆشەکە و هیواکەت بنووسە، دواتر دەخرێتە ناو زەرفێکی مۆرکراو.',
+        paperLabel: 'باکگراوندی کاغەز هەڵبژێرە',
+        wish: 'هیوای 2027',
         fromLabel: 'ناو',
         senderNamePh: 'ناوت بنووسە...',
-        msgPh: 'نامە یان هیواکانت بۆ ساڵی 2027 بنووسە...',
+        msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...',
         sendBtn: 'مۆرکردن و داخستنی نامە',
-        sealedTitle: 'نامەکەت بە سەرکەوتوویی مۆرکرا',
+        sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا',
         shareNow: 'هاوبەشکردن',
         errName: 'تکایە سەرەتا ناوت بنووسە.',
-        errMsg: 'تکایە نامەکەت بنووسە.',
-        copied: 'لینک بۆ هاوبەشکردن کۆپی کرا!',
-        moods: ['هیوای 2027', 'خۆشەویستی', 'سوپاسگوزاری', 'دوعا']
+        errMsg: 'تکایە هیواکەت بنووسە.',
+        copied: 'لینک بۆ هاوبەشکردن کۆپی کرا!'
       }
     };
 
     let lang = localStorage.getItem('mithaq_lang') || 'ar';
-    let selectedMoodIdx = 0;
+    let paperIdx = Number(localStorage.getItem('mithaq_paper') || 0);
     let lastPayload = null;
     const $ = (id) => document.getElementById(id);
 
@@ -311,16 +398,29 @@
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    function renderMoods() {
-      const list = $('moodList'); list.innerHTML = '';
-      I18N[lang].moods.forEach((m, i) => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'mood-btn' + (i === selectedMoodIdx ? ' active' : '');
-        b.textContent = m;
-        b.onclick = () => { selectedMoodIdx = i; renderMoods(); };
-        list.appendChild(b);
+    function applyPaper() {
+      const p = PAPERS[paperIdx] || PAPERS[0];
+      const root = document.documentElement.style;
+      root.setProperty('--paper-bg', p.bg);
+      root.setProperty('--paper-line', p.line);
+      root.setProperty('--paper-ink', p.ink);
+      root.setProperty('--paper-accent', p.accent);
+      root.setProperty('--env-bg', p.env);
+      root.setProperty('--env-flap', p.flap);
+      localStorage.setItem('mithaq_paper', String(paperIdx));
+      renderPapers();
+    }
+
+    function renderPapers() {
+      const list = $('paperList'); list.innerHTML = '';
+      PAPERS.forEach((p, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'paper-chip' + (i === paperIdx ? ' active' : '');
+        btn.innerHTML = `<span class="swatch" style="background:${p.swatch}"></span><span>${lang === 'ku' ? p.ku : p.ar}</span>`;
+        btn.onclick = () => { paperIdx = i; applyPaper(); };
+        list.appendChild(btn);
       });
-      $('moodPreview').textContent = I18N[lang].moods[selectedMoodIdx];
     }
 
     function applyLang() {
@@ -332,8 +432,10 @@
       $('brandText').textContent = d.title;
       document.querySelectorAll('[data-i18n]').forEach(e => { const k = e.getAttribute('data-i18n'); if (d[k]) e.textContent = d[k]; });
       document.querySelectorAll('[data-i18n-ph]').forEach(e => { const k = e.getAttribute('data-i18n-ph'); if (d[k]) e.placeholder = d[k]; });
-      renderMoods();
+      $('wishBadge').textContent = d.wish;
+      $('wishFooter').textContent = d.wish;
       $('stampDate').textContent = new Date().toLocaleDateString('en-GB').slice(0, 5);
+      renderPapers();
     }
 
     function showView(id) {
@@ -354,12 +456,12 @@
       if (!text) { $('composeError').textContent = I18N[lang].errMsg; $('composeError').classList.remove('hidden'); return; }
       $('composeError').classList.add('hidden');
 
-      const mood = I18N[lang].moods[selectedMoodIdx];
+      const wish = I18N[lang].wish;
       const dateStr = new Date().toLocaleString(lang === 'ku' ? 'en-GB' : 'ar-IQ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-      lastPayload = { sender, text, mood, dateStr };
+      lastPayload = { sender, text, wish, dateStr };
 
       $('envSenderName').textContent = sender;
-      $('sealedMeta').textContent = `${sender} • ${mood} • ${dateStr}`;
+      $('sealedMeta').textContent = `${sender} • ${wish} • ${dateStr}`;
       showView('viewSealed');
 
       const env = $('envelopeWrap');
@@ -370,7 +472,7 @@
     $('shareBtn').onclick = async () => {
       if (!lastPayload) return;
       const baseUrl = location.href.split('?')[0].split('#')[0];
-      const shareText = `${lastPayload.sender} — ${I18N[lang].title} 2027:\n${lastPayload.text}`;
+      const shareText = `${lastPayload.sender} — ${lastPayload.wish} (abdullah hikmat):\n${lastPayload.text}`;
       if (navigator.share) {
         try { await navigator.share({ title: I18N[lang].title, text: shareText, url: baseUrl }); return; }
         catch {}
@@ -379,6 +481,7 @@
       catch {}
     };
 
+    applyPaper();
     applyLang();
   </script>
 </body>
