@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ميثاق 2027 | پەیمانی 2027</title>
+  <meta name="description" content="اكتب اللي بقلبك وخلّيه محفوظ باسمك وساعته لعام 2027 — ئەوەی لە دڵتدایە بینووسە و بە ناو و کاتی خۆت بیپارێزە" />
+  <meta property="og:title" content="ميثاق 2027 | پەیمانی 2027" />
+  <meta property="og:description" content="اكتبلي رسالة تبقى وياي طول 2027 — نامەیەکم بۆ بنووسە کە بەدرێژایی 2027 بمێنێتەوە" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --card: rgba(24, 24, 30, 0.85);
+      --border: rgba(212, 175, 55, 0.28);
+      --gold: #e5c158;
+      --gold-soft: rgba(229, 193, 88, 0.14);
+      --text: #f5f3ee;
+      --muted: #a6a29a;
+      --danger: #ff6b6b;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(229, 193, 88, 0.12), transparent 35%),
+        radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 36px;
+      line-height: 1.6;
+    }
+
+    body.lang-ku {
+      font-family: 'Vazirmatn', 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 2px;
+    }
+
+    .brand-mini {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+      cursor: pointer;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-toggle button.active {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.28s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e9e4d9;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(10, 10, 14, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .counter {
+      text-align: left;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .moods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mood-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mood-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f0d06e, #c99e32);
+      color: #111;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .link-box {
+      background: rgba(10, 10, 14, 0.8);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+      margin: 10px 0;
+    }
+
+    .msg-card {
+      background: rgba(12, 12, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .msg-sender {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .msg-tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .msg-body {
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+
+    .msg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: auto;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer span {
+      color: var(--gold);
+      font-weight: 700;
+      direction: ltr;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand-mini" id="brandBtn">ميثاق 2027</div>
+      <div class="lang-toggle">
+        <button id="btnAr" class="active">عربي</button>
+        <button id="btnKu">کوردی</button>
+      </div>
+    </div>
+
+    <section id="viewHome" class="card">
+      <div class="badge" data-i18n="badge">بصمة زمنية • 2027</div>
+      <h1 data-i18n="title">ميثاق 2027</h1>
+      <p class="subtitle" data-i18n="subtitle">اكتب اللي بقلبك وخلّيه محفوظ باسمك وساعته</p>
+
+      <div class="field">
+        <label for="ownerName" data-i18n="yourNameLabel">اسمك</label>
+        <input id="ownerName" type="text" maxlength="40" data-i18n-ph="yourNamePh" placeholder="مثال: عبدالله" />
+      </div>
+
+      <div id="homeError" class="error hidden"></div>
+      <button id="createLinkBtn" class="btn btn-primary" data-i18n="createBtn">اصنع رابطك</button>
+
+      <div style="margin-top: 12px;">
+        <button id="openMyInboxBtn" class="btn btn-secondary" data-i18n="myInboxBtn">صندوقي</button>
+      </div>
+    </section>
+
+    <section id="viewShare" class="card hidden">
+      <div class="badge" data-i18n="readyBadge">رابطك جاهز</div>
+      <h2 id="shareHeading"></h2>
+      <p class="subtitle" data-i18n="shareSub">شارك هذا الرابط ويه أصدقائك أو شخصك المفضل حتى يكتبولك رسالة تبقى محفوظة.</p>
+
+      <div id="shareLinkBox" class="link-box"></div>
+
+      <div class="btn-row">
+        <button id="copyShareBtn" class="btn btn-primary" data-i18n="copyLink">نسخ الرابط</button>
+        <button id="storyLinkBtn" class="btn btn-secondary" data-i18n="saveStory">صورة ستوري</button>
+      </div>
+      <div style="margin-top: 10px;">
+        <button id="goComposeTestBtn" class="btn btn-secondary" data-i18n="previewCompose">جرّب تكتب رسالة</button>
+      </div>
+      <div style="margin-top: 10px;">
+        <button id="goInboxFromShareBtn" class="btn btn-secondary" data-i18n="myInboxBtn">صندوقي</button>
+      </div>
+    </section>
+
+    <section id="viewCompose" class="card hidden">
+      <div class="badge" data-i18n="composeBadge">كتابة ميثاق</div>
+      <h2 id="composeHeading"></h2>
+      <p class="subtitle" data-i18n="composeSub">رسالتك راح تنحفظ باسمك مع التاريخ والساعة بالضبط.</p>
+
+      <div class="field">
+        <label for="senderName" data-i18n="senderNameLabel">اسمك (مطلوب)</label>
+        <input id="senderName" type="text" maxlength="40" data-i18n-ph="senderNamePh" placeholder="اكتب اسمك هنا" />
+      </div>
+
+      <div class="field">
+        <label data-i18n="moodLabel">نوع الرسالة</label>
+        <div class="moods" id="moodList"></div>
+      </div>
+
+      <div class="field">
+        <label for="msgText" data-i18n="msgLabel">رسالتك</label>
+        <textarea id="msgText" maxlength="500" data-i18n-ph="msgPh" placeholder="اكتب كلمتك من القلب..."></textarea>
+        <div class="counter"><span id="charCount">0</span> / 500</div>
+      </div>
+
+      <div id="composeError" class="error hidden"></div>
+      <button id="sendBtn" class="btn btn-primary" data-i18n="sendBtn">ختم وإرسال</button>
+    </section>
+
+    <section id="viewReceipt" class="card hidden">
+      <div class="badge" id="receiptSeq">#01</div>
+      <h2 data-i18n="receiptTitle">تم ختم وإرسال رسالتك</h2>
+      <p class="subtitle" id="receiptMeta"></p>
+      <div class="msg-card" id="receiptCard"></div>
+
+      <div style="margin-top: 14px;">
+        <button id="makeOwnBtn" class="btn btn-primary" data-i18n="viralCta">سوّي ميثاقك وخلّيهم يكتبولك</button>
+      </div>
+      <div style="margin-top: 10px;">
+        <button id="receiptStoryBtn" class="btn btn-secondary" data-i18n="saveStory">صورة ستوري</button>
+      </div>
+    </section>
+
+    <section id="viewInbox" class="card hidden">
+      <div class="badge" data-i18n="inboxBadge">سجل الرسائل</div>
+      <h2 id="inboxHeading" data-i18n="myInboxBtn">صندوقي</h2>
+      <p class="subtitle" id="inboxSub"></p>
+      <div id="inboxList"></div>
+      <div style="margin-top: 14px;">
+        <button id="backHomeBtn" class="btn btn-secondary" data-i18n="backHome">الرجوع للرئيسية</button>
+      </div>
+    </section>
+
+    <footer>
+      Instagram: <span>@shwani_2005</span> &nbsp;•&nbsp; Snapchat: <span>abdullah.3892</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <canvas id="storyCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    const I18N = {
+      ar: {
+        badge: 'بصمة زمنية • 2027',
+        title: 'ميثاق 2027',
+        subtitle: 'اكتب اللي بقلبك وخلّيه محفوظ باسمك وساعته',
+        yourNameLabel: 'اسمك',
+        yourNamePh: 'مثال: عبدالله',
+        createBtn: 'اصنع رابطك',
+        myInboxBtn: 'صندوقي',
+        readyBadge: 'رابطك جاهز',
+        shareTitle: (n) => `ميثاق ${n} جاهز للمشاركة`,
+        shareSub: 'شارك هذا الرابط ويه أصدقائك أو شخصك المفضل حتى يكتبولك رسالة تبقى محفوظة.',
+        copyLink: 'نسخ الرابط',
+        saveStory: 'صورة ستوري',
+        previewCompose: 'جرّب تكتب رسالة',
+        composeBadge: 'كتابة ميثاق',
+        composeTitle: (n) => `اكتب رسالة إلى ${n}`,
+        composeSub: 'رسالتك راح تنحفظ باسمك مع التاريخ والساعة بالضبط.',
+        senderNameLabel: 'اسمك (مطلوب)',
+        senderNamePh: 'اكتب اسمك هنا',
+        moodLabel: 'نوع الرسالة',
+        msgLabel: 'رسالتك',
+        msgPh: 'اكتب كلمتك من القلب...',
+        sendBtn: 'ختم وإرسال',
+        receiptTitle: 'تم ختم وإرسال رسالتك',
+        viralCta: 'سوّي ميثاقك وخلّيهم يكتبولك',
+        inboxBadge: 'سجل الرسائل',
+        inboxEmpty: 'ماكو رسائل محفوظة بعد. شارك رابطك أو جرّب ترسل رسالة.',
+        backHome: 'الرجوع للرئيسية',
+        errName: 'اكتب اسمك أولاً.',
+        errMsg: 'اكتب نص الرسالة أولاً.',
+        copied: 'تم نسخ الرابط!',
+        storySaved: 'تم حفظ صورة الستوري!',
+        moods: ['محبة', 'امتنان', 'عتب', 'دعاء']
+      },
+      ku: {
+        badge: 'مۆری کات • 2027',
+        title: 'پەیمانی 2027',
+        subtitle: 'ئەوەی لە دڵتدایە بینووسە و بە ناو و کاتی خۆت بیپارێزە',
+        yourNameLabel: 'ناوت',
+        yourNamePh: 'نموونە: عەبدوڵڵا',
+        createBtn: 'لینکەکەت دروست بکە',
+        myInboxBtn: 'سندووقەکەم',
+        readyBadge: 'لینکەکەت ئامادەیە',
+        shareTitle: (n) => `پەیمانی ${n} ئامادەیە بۆ هاوبەشکردن`,
+        shareSub: 'ئەم لینکە بۆ هاوڕێ و ئازیزانت بنێرە با نامەت بۆ بنووسن و بە پارێزراوی بمێنێتەوە.',
+        copyLink: 'کۆپیکردنی لینک',
+        saveStory: 'وێنەی ستۆری',
+        previewCompose: 'نامەیەک تاقی بکەرەوە',
+        composeBadge: 'نووسینی پەیمان',
+        composeTitle: (n) => `نامەیەک بنووسە بۆ ${n}`,
+        composeSub: 'نامەکەت بە ناو و بەروار و کاتی تەواوەوە هەڵدەگیرێت.',
+        senderNameLabel: 'ناوت (پێویستە)',
+        senderNamePh: 'ناوت لێرە بنووسە',
+        moodLabel: 'جۆری نامە',
+        msgLabel: 'نامەکەت',
+        msgPh: 'وشەکانت لە دڵەوە بنووسە...',
+        sendBtn: 'مۆرکردن و ناردن',
+        receiptTitle: 'نامەکەت مۆرکرا و نێردرا',
+        viralCta: 'پەیمانی خۆت دروست بکە با بۆت بنووسن',
+        inboxBadge: 'تۆماری نامەکان',
+        inboxEmpty: 'هێشتا هیچ نامەیەک نییە. لینکەکەت هاوبەش بکە.',
+        backHome: 'گەڕانەوە بۆ سەرەتا',
+        errName: 'تکایە سەرەتا ناوت بنووسە.',
+        errMsg: 'تکایە ناوەڕۆکی نامەکە بنووسە.',
+        copied: 'لینک کۆپی کرا!',
+        storySaved: 'وێنەی ستۆری هەڵگیرا!',
+        moods: ['خۆشەویستی', 'سوپاسگوزاری', 'گلەیی', 'دوعا']
+      }
+    };
+
+    let lang = localStorage.getItem('mithaq_lang') || 'ar';
+    let selectedMoodIdx = 0;
+    let lastReceipt = null;
+    let activeRecipient = '';
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function applyLang() {
+      const dict = I18N[lang];
+      document.documentElement.lang = lang === 'ku' ? 'ckb' : 'ar';
+      document.body.classList.toggle('lang-ku', lang === 'ku');
+      $('btnAr').classList.toggle('active', lang === 'ar');
+      $('btnKu').classList.toggle('active', lang === 'ku');
+      $('brandBtn').textContent = dict.title;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof dict[key] === 'string') el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      renderMoods();
+      if (!$('viewShare').classList.contains('hidden')) {
+        $('shareHeading').textContent = dict.shareTitle(getOwner() || '...');
+      }
+      if (!$('viewCompose').classList.contains('hidden')) {
+        $('composeHeading').textContent = dict.composeTitle(activeRecipient || getOwner() || '...');
+      }
+      if (!$('viewInbox').classList.contains('hidden')) renderInbox();
+    }
+
+    function renderMoods() {
+      const list = $('moodList');
+      list.innerHTML = '';
+      I18N[lang].moods.forEach((m, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mood-btn' + (idx === selectedMoodIdx ? ' active' : '');
+        b.textContent = m;
+        b.onclick = () => {
+          selectedMoodIdx = idx;
+          renderMoods();
+        };
+        list.appendChild(b);
+      });
+    }
+
+    function showView(viewId) {
+      ['viewHome', 'viewShare', 'viewCompose', 'viewReceipt', 'viewInbox'].forEach(id => {
+        $(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getOwner() {
+      return localStorage.getItem('mithaq_owner') || '';
+    }
+
+    function getMessages() {
+      try { return JSON.parse(localStorage.getItem('mithaq_messages') || '[]'); }
+      catch { return []; }
+    }
+
+    function saveMessages(arr) {
+      localStorage.setItem('mithaq_messages', JSON.stringify(arr));
+    }
+
+    function buildShareLink(name) {
+      const base = location.href.split('?')[0].split('#')[0];
+      return `${base}?to=${encodeURIComponent(name)}`;
+    }
+
+    function downloadStoryCard({ title, mainText, sender, mood, dateStr, seq }) {
+      const c = $('storyCanvas');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#0c0c10');
+      grad.addColorStop(0.5, '#17141a');
+      grad.addColorStop(1, '#0b0b0e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(229, 193, 88, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(56, 86, w - 112, h - 172);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e5c158';
+      ctx.font = 'bold 58px Cairo, Vazirmatn, sans-serif';
+      ctx.fillText(title, w / 2, 230);
+
+      if (seq) {
+        ctx.fillStyle = 'rgba(229, 193, 88, 0.85)';
+        ctx.font = 'bold 34px Cairo, sans-serif';
+        ctx.fillText(seq, w / 2, 300);
+      }
+
+      ctx.fillStyle = '#f5f3ee';
+      ctx.font = '600 46px Cairo, Vazirmatn, sans-serif';
+      const words = mainText.split(' ');
+      let lines = [], line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > w - 220) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      let y = Math.max(540, h / 2 - (lines.length * 40));
+      lines.slice(0, 12).forEach(l => {
+        ctx.fillText(l, w / 2, y);
+        y += 74;
+      });
+
+      ctx.fillStyle = '#e5c158';
+      ctx.font = 'bold 38px Cairo, Vazirmatn, sans-serif';
+      ctx.fillText(sender ? `${sender}${mood ? ' • ' + mood : ''}` : '', w / 2, h - 320);
+
+      ctx.fillStyle = '#a6a29a';
+      ctx.font = '500 28px Cairo, sans-serif';
+      ctx.fillText(dateStr || '', w / 2, h - 250);
+
+      ctx.fillStyle = 'rgba(229,193,88,0.85)';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('IG: @shwani_2005  |  Snap: abdullah.3892', w / 2, h - 140);
+
+      const a = document.createElement('a');
+      a.download = `mithaq-2027-${Date.now()}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast(I18N[lang].storySaved);
+    }
+
+    function renderInbox() {
+      const list = $('inboxList');
+      const msgs = getMessages().slice().reverse();
+      $('inboxSub').textContent = msgs.length
+        ? (lang === 'ku' ? `${msgs.length} نامە هەڵگیراوە` : `${msgs.length} رسالة محفوظة`)
+        : I18N[lang].inboxEmpty;
+      list.innerHTML = '';
+
+      msgs.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'msg-card';
+        div.innerHTML = `
+          <div class="msg-head">
+            <span class="msg-sender">${escapeHtml(m.sender)}</span>
+            <span class="msg-tag">${escapeHtml(m.mood)} • ${m.seq}</span>
+          </div>
+          <div class="msg-body">${escapeHtml(m.text)}</div>
+          <div class="msg-meta">
+            <span>${escapeHtml(m.dateStr)}</span>
+            <button class="mini-btn" type="button">${I18N[lang].saveStory}</button>
+          </div>
+        `;
+        div.querySelector('button').onclick = () => downloadStoryCard({
+          title: I18N[lang].title,
+          mainText: m.text,
+          sender: m.sender,
+          mood: m.mood,
+          dateStr: m.dateStr,
+          seq: m.seq
+        });
+        list.appendChild(div);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    $('btnAr').onclick = () => { lang = 'ar'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
+    $('btnKu').onclick = () => { lang = 'ku'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
+    $('brandBtn').onclick = () => showView('viewHome');
+    $('backHomeBtn').onclick = () => showView('viewHome');
+    $('makeOwnBtn').onclick = () => {
+      history.replaceState({}, '', location.pathname);
+      showView('viewHome');
+    };
+
+    $('msgText').oninput = (e) => { $('charCount').textContent = e.target.value.length; };
+
+    $('createLinkBtn').onclick = () => {
+      const name = $('ownerName').value.trim();
+      if (!name) {
+        $('homeError').textContent = I18N[lang].errName;
+        $('homeError').classList.remove('hidden');
+        return;
+      }
+      $('homeError').classList.add('hidden');
+      localStorage.setItem('mithaq_owner', name);
+      activeRecipient = name;
+      const link = buildShareLink(name);
+      $('shareHeading').textContent = I18N[lang].shareTitle(name);
+      $('shareLinkBox').textContent = link;
+      showView('viewShare');
+    };
+
+    $('copyShareBtn').onclick = async () => {
+      const link = $('shareLinkBox').textContent;
+      try { await navigator.clipboard.writeText(link); }
+      catch {}
+      showToast(I18N[lang].copied);
+    };
+
+    $('storyLinkBtn').onclick = () => {
+      const name = getOwner() || '2027';
+      downloadStoryCard({
+        title: I18N[lang].title,
+        mainText: lang === 'ku'
+          ? `نامەیەک بۆ ${name} بنووسە کە بەدرێژایی 2027 بمێنێتەوە`
+          : `اكتب رسالة لـ ${name} تبقى محفوظة طول 2027`,
+        sender: name,
+        mood: I18N[lang].badge,
+        dateStr: new Date().toLocaleDateString(lang === 'ku' ? 'ckb' : 'ar-IQ'),
+        seq: ''
+      });
+    };
+
+    $('goComposeTestBtn').onclick = () => {
+      activeRecipient = getOwner();
+      $('composeHeading').textContent = I18N[lang].composeTitle(activeRecipient);
+      showView('viewCompose');
+    };
+
+    $('openMyInboxBtn').onclick = () => { renderInbox(); showView('viewInbox'); };
+    $('goInboxFromShareBtn').onclick = () => { renderInbox(); showView('viewInbox'); };
+
+    $('sendBtn').onclick = () => {
+      const sender = $('senderName').value.trim();
+      const text = $('msgText').value.trim();
+      if (!sender) {
+        $('composeError').textContent = I18N[lang].errName;
+        $('composeError').classList.remove('hidden');
+        return;
+      }
+      if (!text) {
+        $('composeError').textContent = I18N[lang].errMsg;
+        $('composeError').classList.remove('hidden');
+        return;
+      }
+      $('composeError').classList.add('hidden');
+
+      const msgs = getMessages();
+      const seq = '#' + String(msgs.length + 1).padStart(2, '0');
+      const now = new Date();
+      const dateStr = now.toLocaleString(lang === 'ku' ? 'en-GB' : 'ar-IQ', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+      const mood = I18N[lang].moods[selectedMoodIdx];
+
+      lastReceipt = { seq, sender, mood, text, dateStr, to: activeRecipient || getOwner() };
+      msgs.push(lastReceipt);
+      saveMessages(msgs);
+
+      $('receiptSeq').textContent = seq;
+      $('receiptMeta').textContent = `${dateStr} • ${lastReceipt.to}`;
+      $('receiptCard').innerHTML = `
+        <div class="msg-head">
+          <span class="msg-sender">${escapeHtml(sender)}</span>
+          <span class="msg-tag">${escapeHtml(mood)}</span>
+        </div>
+        <div class="msg-body">${escapeHtml(text)}</div>
+      `;
+
+      $('senderName').value = '';
+      $('msgText').value = '';
+      $('charCount').textContent = '0';
+      showView('viewReceipt');
+    };
+
+    $('receiptStoryBtn').onclick = () => {
+      if (!lastReceipt) return;
+      downloadStoryCard({
+        title: I18N[lang].title,
+        mainText: lastReceipt.text,
+        sender: lastReceipt.sender,
+        mood: lastReceipt.mood,
+        dateStr: lastReceipt.dateStr,
+        seq: lastReceipt.seq
+      });
+    };
+
+    applyLang();
+    const params = new URLSearchParams(location.search);
+    const toParam = params.get('to');
+    if (toParam) {
+      activeRecipient = toParam;
+      $('composeHeading').textContent = I18N[lang].composeTitle(toParam);
+      showView('viewCompose');
+    } else if (getOwner()) {
+      $('ownerName').value = getOwner();
+    }
+  </script>
+</body>
+</html>
