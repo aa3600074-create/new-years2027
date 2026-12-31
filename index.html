@@ -95,8 +95,6 @@
     .seal-core { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ff8fb1, #be185d 70%, #500724 100%); border: 1.5px solid rgba(255, 240, 247, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff5f9; font-weight: 800; font-size: 0.72rem; line-height: 1.05; z-index: 2; animation: sealBreath 2.8s ease-in-out infinite; }
     @keyframes sealBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
-    .shield-badge { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto 12px; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(110, 231, 183, 0.38); color: #a7f3d0; }
-
     .paper-picker { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .paper-picker-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; width: 100%; text-align: center; }
     .paper-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.09); color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.22s ease; }
@@ -134,6 +132,7 @@
     .btn-primary { background: linear-gradient(135deg, #f9c5d5 0%, #d8b4fe 55%, #a78bfa 100%); color: #190c24; }
     .btn-secondary { background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
 
+    .empty-box { text-align: center; padding: 26px 14px; border: 1px dashed var(--border); border-radius: 18px; color: var(--muted); font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
     .msg-item { background: rgba(18,10,34,0.68); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; margin-bottom: 10px; animation: cardIn 0.3s ease; }
     .msg-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
     .msg-text { font-size: 0.95rem; line-height: 1.65; white-space: pre-wrap; }
@@ -181,7 +180,6 @@
           <div class="seal-core"><span>2027</span><span>🕛</span></div>
         </div>
       </div>
-      <div style="display:flex;justify-content:center;"><div class="shield-badge">🛡️ صندوق خاص مشفّر تلقائياً</div></div>
       <div class="owner-banner">abdullah hikmat</div>
       <h1 data-i18n="welcomeTitle">أهلاً بك في 2027 🎆</h1>
       <p class="subtitle" data-i18n="welcomeBody">عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.</p>
@@ -199,7 +197,6 @@
       </div>
       <div class="owner-banner">abdullah hikmat</div>
       <h2 data-i18n="composeTitle">أمنيتك لسنة 2027</h2>
-      <p class="subtitle" data-i18n="composeSub">تُشفّر الرسالة وتُحفظ في صندوق المستلم فقط.</p>
       <div class="paper-picker">
         <div class="paper-picker-label" data-i18n="paperLabel">🎨 اختر خلفية الورقة</div>
         <div id="paperList" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
@@ -231,15 +228,13 @@
         <h2 data-i18n="sealedTitle">انختمت أمنيتك بنجاح 🎉</h2>
         <p class="subtitle" id="sealedMeta" style="margin-bottom:16px;"></p>
       </div>
-      <button id="shareSendLinkBtn" class="btn btn-primary" data-i18n="shareSend">📤 نسخ رابط الإرسال لصندوقك</button>
+      <button id="sendToFriendBtn" class="btn btn-primary" data-i18n="sendFriend">📤 أرسله للصديق</button>
     </section>
 
     <section id="viewInbox" class="card hidden">
-      <h2 data-i18n="inboxTitle">📥 الرسائل الواردة</h2>
-      <p class="subtitle" id="inboxStatus"></p>
+      <h2 data-i18n="inboxTitle">📥 الوارد</h2>
       <div id="inboxList"></div>
-      <button id="copyInboxLinkBtn" class="btn btn-primary" type="button">🔑 نسخ رابط الوارد السري (لجهاز ثاني)</button>
-      <button id="copySendLinkBtn" class="btn btn-secondary" type="button">📤 نسخ رابط الإرسال (للأصدقاء)</button>
+      <button id="inboxShareBtn" class="btn btn-primary" type="button" data-i18n="sendFriend">📤 أرسله للصديق</button>
       <button id="backFromInbox" class="btn btn-secondary" type="button" data-i18n="backBtn">↩️ رجوع</button>
     </section>
 
@@ -268,56 +263,25 @@
     ];
 
     const I18N = {
-      ar: { eyebrow: '🎆 ليلة رأس السنة • بداية جديدة 🥂', title: 'ميثاق 2027', welcomeTitle: 'أهلاً بك في 2027 🎆', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', composeSub: 'تُشفّر الرسالة وتُحفظ في صندوق المستلم فقط.', paperLabel: '🎨 اختر خلفية الورقة', wish: '🌟 أمنية 2027', fromLabel: 'الاسم', senderNamePh: 'اكتب اسمك...', msgPh: 'اكتب أمنيتك لسنة 2027...', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', shareSend: '📤 نسخ رابط الإرسال لصندوقك', inboxTitle: '📥 الرسائل الواردة', backBtn: '↩️ رجوع', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copiedSend: 'تم نسخ رابط الإرسال! 📤', copiedInbox: 'تم نسخ رابط الوارد السري! 🔑', emptyDb: 'صندوقك فارغ حالياً 🕊️' },
-      ku: { eyebrow: '🎆 شەوی سەری ساڵ • دەستپێکێکی نوێ 🥂', title: 'پەیمانی 2027', welcomeTitle: 'بەخێربێیت بۆ 2027 🎆', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', composeSub: 'نامەکە کۆد دەکرێت و تەنها لە سندوقی خاوەنەکەیدا دەپارێزرێت.', paperLabel: '🎨 باکگراوندی کاغەز هەڵبژێرە', wish: '🌟 هیوای 2027', fromLabel: 'ناو', senderNamePh: 'ناوت بنووسە...', msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', shareSend: '📤 کۆپیکردنی لینکی ناردن', inboxTitle: '📥 نامە هاتووەکان', backBtn: '↩️ گەڕانەوە', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copiedSend: 'لینکی ناردن کۆپی کرا! 📤', copiedInbox: 'لینکی نهێنی هاتوو کۆپی کرا! 🔑', emptyDb: 'سندوقەکەت ئێستا بەتاڵە 🕊️' }
+      ar: { eyebrow: '🎆 ليلة رأس السنة • بداية جديدة 🥂', title: 'ميثاق 2027', welcomeTitle: 'أهلاً بك في 2027 🎆', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', paperLabel: '🎨 اختر خلفية الورقة', wish: '🌟 أمنية 2027', fromLabel: 'الاسم', senderNamePh: 'اكتب اسمك...', msgPh: 'اكتب أمنيتك لسنة 2027...', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', sendFriend: '📤 أرسله للصديق', inboxTitle: '📥 الوارد', backBtn: '↩️ رجوع', emptyBox: 'فارغ', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copied: 'تم نسخ الرابط! 📤' },
+      ku: { eyebrow: '🎆 شەوی سەری ساڵ • دەستپێکێکی نوێ 🥂', title: 'پەیمانی 2027', welcomeTitle: 'بەخێربێیت بۆ 2027 🎆', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', paperLabel: '🎨 باکگراوندی کاغەز هەڵبژێرە', wish: '🌟 هیوای 2027', fromLabel: 'ناو', senderNamePh: 'ناوت بنووسە...', msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', sendFriend: '📤 بینێرە بۆ هاوڕێکەت', inboxTitle: '📥 هاتوو', backBtn: '↩️ گەڕانەوە', emptyBox: 'بەتاڵە', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copied: 'لینک کۆپی کرا! 📤' }
     };
 
     const $ = (id) => document.getElementById(id);
     const cleanKey = (s) => String(s || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-    function genSecretKey() {
-      if (crypto.randomUUID) return (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, '').slice(0, 32);
-      return Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+    function genBoxKey() {
+      if (crypto.randomUUID) return 'box-' + crypto.randomUUID().replace(/-/g, '').slice(0, 14);
+      return 'box-' + Array.from(crypto.getRandomValues(new Uint8Array(7)), b => b.toString(16).padStart(2, '0')).join('');
     }
 
     const params = new URLSearchParams(location.search);
-    const inboxParam = cleanKey(params.get('inbox'));
     const toParam = cleanKey(params.get('to'));
-
-    let myBoxKey = inboxParam || cleanKey(localStorage.getItem('mithaq_my_box')) || genSecretKey();
-    localStorage.setItem('mithaq_my_box', myBoxKey);
+    let myBoxKey = cleanKey(localStorage.getItem('mithaq_box')) || genBoxKey();
+    localStorage.setItem('mithaq_box', myBoxKey);
     const targetBoxKey = toParam || myBoxKey;
 
     let lang = localStorage.getItem('mithaq_lang') || 'ar';
     let paperIdx = Number(localStorage.getItem('mithaq_paper') || 0);
-
-    async function deriveKey(boxKey) {
-      const enc = new TextEncoder();
-      const base = await crypto.subtle.importKey('raw', enc.encode(boxKey), 'PBKDF2', false, ['deriveKey']);
-      return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: enc.encode('mithaq-2027-salt'), iterations: 50000, hash: 'SHA-256' },
-        base,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt']
-      );
-    }
-    async function encryptText(plain, boxKey) {
-      if (!crypto.subtle) return { enc: false, text: plain };
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveKey(boxKey);
-      const buf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plain));
-      const toB64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
-      return { enc: true, iv: toB64(iv), ct: toB64(buf) };
-    }
-    async function decryptText(item, boxKey) {
-      if (!item || !item.enc || !crypto.subtle) return item?.text || '';
-      try {
-        const fromB64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-        const key = await deriveKey(boxKey);
-        const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(item.iv) }, key, fromB64(item.ct));
-        return new TextDecoder().decode(buf);
-      } catch { return '🔒 رسالة مشفّرة'; }
-    }
 
     const fx = $('fxCanvas'), fctx = fx.getContext('2d');
     let W = 0, H = 0; const stars = [], sparks = [];
@@ -338,9 +302,7 @@
     })();
 
     function showToast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
-    function baseUrl() { return location.href.split('?')[0].split('#')[0]; }
-    function sendUrl(key) { return `${baseUrl()}?to=${encodeURIComponent(key)}`; }
-    function inboxUrl(key) { return `${baseUrl()}?inbox=${encodeURIComponent(key)}`; }
+    function shareUrl() { return `${location.href.split('?')[0].split('#')[0]}?to=${encodeURIComponent(myBoxKey)}`; }
     function dbEndpoint(key) { return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes/${encodeURIComponent(key)}/messages.json`; }
 
     async function saveToCloud(payload) {
@@ -350,28 +312,21 @@
     }
 
     async function loadInbox() {
-      const list = $('inboxList'); list.innerHTML = '';
-      $('inboxStatus').textContent = '...';
+      const list = $('inboxList');
+      list.innerHTML = `<div class="empty-box">${I18N[lang].emptyBox}</div>`;
       try {
         const res = await fetch(dbEndpoint(myBoxKey));
         const data = await res.json();
-        const raw = data ? Object.values(data).reverse() : [];
-        const arr = await Promise.all(raw.map(async (m) => ({ ...m, plainText: await decryptText(m, myBoxKey) })));
-        $('inboxStatus').textContent = arr.length ? `${arr.length}` : I18N[lang].emptyDb;
-        renderMessages(arr);
-      } catch {
-        $('inboxStatus').textContent = I18N[lang].emptyDb;
-      }
-    }
-
-    function renderMessages(arr) {
-      const list = $('inboxList'); list.innerHTML = '';
-      const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-      arr.forEach(m => {
-        const d = document.createElement('div'); d.className = 'msg-item';
-        d.innerHTML = `<div class="msg-head"><span>💌 ${esc(m.sender)}</span><span>${esc(m.dateStr || '')}</span></div><div class="msg-text">${esc(m.plainText)}</div>`;
-        list.appendChild(d);
-      });
+        const arr = data ? Object.values(data).reverse() : [];
+        if (!arr.length) return;
+        const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        list.innerHTML = arr.map(m => `
+          <div class="msg-item">
+            <div class="msg-head"><span>💌 ${esc(m.sender)}</span><span>${esc(m.dateStr || '')}</span></div>
+            <div class="msg-text">${esc(m.text || '')}</div>
+          </div>
+        `).join('');
+      } catch {}
     }
 
     function applyPaper() {
@@ -406,6 +361,14 @@
     }
     function showView(id) { ['viewWelcome', 'viewCompose', 'viewSealed', 'viewInbox'].forEach(v => $(v).classList.toggle('hidden', v !== id)); scrollTo({ top: 0, behavior: 'smooth' }); }
 
+    async function shareToFriend() {
+      const url = shareUrl();
+      if (navigator.share) {
+        try { await navigator.share({ title: 'ميثاق 2027', url }); return; } catch {}
+      }
+      try { await navigator.clipboard.writeText(url); showToast(I18N[lang].copied); } catch {}
+    }
+
     $('btnAr').onclick = () => { lang = 'ar'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
     $('btnKu').onclick = () => { lang = 'ku'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
     $('brandBtn').onclick = () => showView('viewWelcome');
@@ -413,6 +376,8 @@
     $('startBtn').onclick = () => { showView('viewCompose'); burstFirework(W * 0.5, H * 0.25, 24); };
     $('msgText').oninput = e => $('charCount').textContent = e.target.value.length;
     $('inboxBtn').onclick = () => { showView('viewInbox'); loadInbox(); };
+    $('sendToFriendBtn').onclick = shareToFriend;
+    $('inboxShareBtn').onclick = shareToFriend;
 
     $('sendBtn').onclick = async () => {
       const sender = $('senderName').value.trim(), text = $('msgText').value.trim();
@@ -421,8 +386,7 @@
       $('composeError').classList.add('hidden');
       const paper = PAPERS[paperIdx] || PAPERS[0];
       const dateStr = new Date().toLocaleString(lang === 'ku' ? 'en-GB' : 'ar-IQ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-      const cipher = await encryptText(text, targetBoxKey);
-      const payload = { sender, ...cipher, wish: I18N[lang].wish, paper: paper.id, dateStr, createdAt: Date.now() };
+      const payload = { sender, text, wish: I18N[lang].wish, paper: paper.id, dateStr, createdAt: Date.now() };
       await saveToCloud(payload);
       $('envSenderName').textContent = sender;
       $('sealedMeta').textContent = `${sender} • ${dateStr}`;
@@ -431,18 +395,7 @@
       setTimeout(() => { env.classList.add('sealed'); burstFirework(W / 2, H * 0.42, 48); }, 120);
     };
 
-    $('shareSendLinkBtn').onclick = async () => {
-      try { await navigator.clipboard.writeText(sendUrl(myBoxKey)); showToast(I18N[lang].copiedSend); } catch {}
-    };
-    $('copySendLinkBtn').onclick = async () => {
-      try { await navigator.clipboard.writeText(sendUrl(myBoxKey)); showToast(I18N[lang].copiedSend); } catch {}
-    };
-    $('copyInboxLinkBtn').onclick = async () => {
-      try { await navigator.clipboard.writeText(inboxUrl(myBoxKey)); showToast(I18N[lang].copiedInbox); } catch {}
-    };
-
     applyPaper(); applyLang();
-    if (inboxParam) { showView('viewInbox'); loadInbox(); }
   </script>
 </body>
 </html>
