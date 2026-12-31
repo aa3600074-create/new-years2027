@@ -9,160 +9,68 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #f4b8c8;
-      --accent-2: #c9a7ff;
-      --border: rgba(244, 184, 200, 0.34);
-      --text: #fdf7fb;
-      --muted: #e2d4f0;
-      --danger: #ff7b9c;
+      --accent: #f4b8c8; --accent-2: #c9a7ff; --border: rgba(244, 184, 200, 0.34);
+      --text: #fdf7fb; --muted: #e2d4f0; --danger: #ff7b9c;
       --paper-bg: linear-gradient(165deg, #fff8fa 0%, #f5dce6 100%);
-      --paper-line: rgba(157, 44, 94, 0.14);
-      --paper-ink: #291421;
-      --paper-accent: #9d2c5e;
+      --paper-line: rgba(157, 44, 94, 0.14); --paper-ink: #291421; --paper-accent: #9d2c5e;
       --env-bg: linear-gradient(145deg, #ffe7ef, #e8bfd1);
       --env-flap: linear-gradient(180deg, #fff0f5 0%, #dfb0c5 100%);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      background:
-        radial-gradient(circle at 15% 12%, rgba(244, 114, 182, 0.25) 0%, transparent 44%),
-        radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.28) 0%, transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(56, 189, 248, 0.18) 0%, transparent 52%),
-        linear-gradient(160deg, #140d26 0%, #24123b 48%, #0f162e 100%);
-      color: var(--text);
-      font-family: 'Tajawal', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px 14px 36px;
+      background: radial-gradient(circle at 15% 12%, rgba(244,114,182,.25) 0%, transparent 44%),
+                  radial-gradient(circle at 86% 18%, rgba(167,139,250,.28) 0%, transparent 46%),
+                  linear-gradient(160deg, #140d26 0%, #24123b 48%, #0f162e 100%);
+      color: var(--text); font-family: 'Tajawal', sans-serif; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; padding: 16px 14px 36px;
     }
     body.lang-ku { font-family: 'Vazirmatn', 'Tajawal', sans-serif; }
-
-    .ny-backdrop {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%23f4b8c8' stroke-opacity='0.12' stroke-width='1.5'%3E%3Ccircle cx='260' cy='260' r='125'/%3E%3Ccircle cx='260' cy='260' r='108' stroke-dasharray='4 10'/%3E%3Cpath d='M260 155 V260 L328 298' stroke-linecap='round'/%3E%3Cpath d='M0 40 Q130 105 260 40 T520 40' stroke='%23c9a7ff' stroke-opacity='0.14'/%3E%3Cpath d='M90 80 L102 106 L128 118 L102 130 L90 156 L78 130 L52 118 L78 106 Z'/%3E%3Cpath d='M425 360 L435 382 L457 392 L435 402 L425 424 L415 402 L393 392 L415 382 Z'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 520px 520px;
-      animation: nyDrift 34s linear infinite;
-    }
-    @keyframes nyDrift { 0% { background-position: 0 0; } 100% { background-position: 520px 520px; } }
-    .ny-glow { position: fixed; width: 320px; height: 320px; border-radius: 50%; filter: blur(90px); opacity: 0.22; pointer-events: none; z-index: 0; }
-    .ny-glow.one { top: -80px; right: -80px; background: #f472b6; }
-    .ny-glow.two { bottom: -90px; left: -90px; background: #8b5cf6; }
-
-    .float-emoji { position: fixed; pointer-events: none; z-index: 1; font-size: 1.35rem; opacity: 0.24; animation: floatUp linear infinite; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35)); }
-    @keyframes floatUp {
-      0% { transform: translateY(105vh) rotate(0deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.3; }
-      85% { opacity: 0.3; }
-      100% { transform: translateY(-15vh) rotate(24deg) scale(1.1); opacity: 0; }
-    }
-    #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-
-    .app { position: relative; z-index: 3; width: 100%; max-width: 468px; display: flex; flex-direction: column; gap: 16px; min-height: calc(100vh - 52px); }
+    .app { width: 100%; max-width: 468px; display: flex; flex-direction: column; gap: 16px; min-height: calc(100vh - 52px); }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 4px; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); cursor: pointer; transition: transform 0.25s ease; user-select: none; }
-    .brand:hover { transform: scale(1.03); }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 16px var(--accent); animation: pulse 2.2s infinite ease-in-out; }
-    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.4); opacity: 1; } }
-
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-family: 'Aref Ruqaa', serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); cursor: pointer; user-select: none; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
     .top-actions { display: inline-flex; align-items: center; gap: 6px; }
-    .inbox-btn { background: linear-gradient(135deg, rgba(244,184,200,0.22), rgba(201,167,255,0.18)); border: 1px solid var(--border); color: #fff; font-family: inherit; font-size: 0.78rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease; }
-    .lang-toggle { display: inline-flex; background: rgba(255,255,255,0.1); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
-    .lang-toggle button { background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 0.76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: 0.2s ease; }
+    .inbox-btn { background: rgba(244,184,200,.2); border: 1px solid var(--border); color: #fff; font-family: inherit; font-size: .78rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .lang-toggle { display: inline-flex; background: rgba(255,255,255,.1); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .lang-toggle button { background: transparent; border: none; color: var(--text); font-family: inherit; font-size: .76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
     .lang-toggle button.active { background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #1b0d24; }
-
-    .hero-year { text-align: center; margin: 2px 0; }
-    .hero-year .eyebrow { font-size: 0.82rem; color: var(--accent); font-weight: 700; }
-    .hero-year .year-num { font-family: 'Aref Ruqaa', serif; font-size: 3.4rem; line-height: 1.05; font-weight: 700; background: linear-gradient(180deg, #ffffff 0%, #f9c5d5 50%, #c9a7ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: yearFloat 3.6s ease-in-out infinite; }
-    @keyframes yearFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-
-    .card { background: linear-gradient(160deg, rgba(255,255,255,0.13), rgba(201,167,255,0.06)); border: 1px solid var(--border); border-radius: 28px; padding: 24px 18px; backdrop-filter: blur(20px); box-shadow: 0 26px 65px rgba(8, 5, 22, 0.55), inset 0 1px 0 rgba(255,255,255,0.2); animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-    h1 { font-family: 'Aref Ruqaa', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 8px; text-align: center; color: #fff; }
-    h2 { font-family: 'Aref Ruqaa', serif; font-size: 1.45rem; font-weight: 700; margin-bottom: 6px; text-align: center; color: #fff; }
-    .subtitle { color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 16px; text-align: center; }
+    .hero-year { text-align: center; }
+    .hero-year .eyebrow { font-size: .82rem; color: var(--accent); font-weight: 700; }
+    .hero-year .year-num { font-family: 'Aref Ruqaa', serif; font-size: 3.4rem; line-height: 1.05; background: linear-gradient(180deg, #fff 0%, #f9c5d5 50%, #c9a7ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .card { background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(201,167,255,.06)); border: 1px solid var(--border); border-radius: 28px; padding: 24px 18px; backdrop-filter: blur(20px); }
+    h1, h2 { font-family: 'Aref Ruqaa', serif; text-align: center; color: #fff; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: .95rem; line-height: 1.75; margin-bottom: 16px; text-align: center; }
     .owner-banner { text-align: center; margin-bottom: 10px; font-family: 'Aref Ruqaa', serif; font-size: 1.35rem; color: var(--accent); direction: ltr; }
-
-    .royal-seal-header { display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
-    .seal-ring { width: 72px; height: 72px; position: relative; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 8px 20px rgba(244, 114, 182, 0.35)); }
-    .seal-ring svg.spin-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: sealSpin 16s linear infinite; }
-    @keyframes sealSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .seal-core { width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ff8fb1, #be185d 70%, #500724 100%); border: 1.5px solid rgba(255, 240, 247, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff5f9; font-weight: 800; font-size: 0.72rem; line-height: 1.05; z-index: 2; animation: sealBreath 2.8s ease-in-out infinite; }
-    @keyframes sealBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-
-    .paper-picker { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .paper-picker-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; width: 100%; text-align: center; }
-    .paper-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.09); color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.22s ease; }
-    .paper-chip.active { border-color: var(--accent); background: rgba(244,184,200,0.26); color: #fff; }
-    .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.75); }
-
-    .wish-wrap { display: flex; justify-content: center; }
-    .wish-pill { padding: 6px 18px; border-radius: 999px; background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #1b0d24; font-size: 0.84rem; font-weight: 800; margin-bottom: 12px; }
-
-    .letter-paper { position: relative; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, var(--paper-line) 34px), var(--paper-bg); color: var(--paper-ink); border: 1.5px solid rgba(244,184,200,0.85); border-radius: 22px; padding: 18px 16px 14px; margin-bottom: 14px; }
-    .letter-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    .sender-corner { flex: 1; max-width: 72%; }
-    .sender-corner label { display: block; font-size: 0.74rem; color: var(--paper-accent); font-weight: 800; }
-    .sender-corner input { width: 100%; background: transparent; border: none; border-bottom: 1.5px dashed rgba(157,44,94,0.48); color: var(--paper-ink); font-family: 'Aref Ruqaa', 'Vazirmatn', serif; font-size: 1.25rem; font-weight: 700; padding: 2px 2px 4px; outline: none; }
-    .stamp { border: 1.5px solid rgba(157,44,94,0.52); color: var(--paper-accent); border-radius: 12px; padding: 5px 10px; font-size: 0.7rem; font-weight: 800; text-align: center; background: rgba(255,255,255,0.5); }
-    .letter-body textarea { width: 100%; min-height: 165px; background: transparent; border: none; color: var(--paper-ink); font-family: inherit; font-size: 1rem; line-height: 34px; resize: none; outline: none; }
-    .letter-footer { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.76rem; color: var(--paper-accent); font-weight: 700; }
-
-    .seal-stage { display: flex; flex-direction: column; align-items: center; padding: 14px 10px 12px; }
-    .envelope-wrap { position: relative; width: 274px; height: 178px; margin: 0 auto 18px; perspective: 950px; }
-    .env-back { position: absolute; inset: 0; background: var(--env-bg); border: 1.5px solid rgba(255,224,236,0.88); border-radius: 16px; }
-    .env-letter-slide { position: absolute; left: 14px; right: 14px; top: 10px; height: 140px; background: var(--paper-bg); border-radius: 10px; padding: 12px; text-align: center; transform: translateY(-78px); transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); z-index: 2; }
-    .env-letter-slide .mini-name { font-family: 'Aref Ruqaa', serif; color: var(--paper-accent); font-size: 1.15rem; font-weight: 700; }
-    .env-letter-slide .mini-line { height: 2px; background: rgba(157,44,94,0.28); margin: 7px auto; width: 82%; }
-    .env-pocket { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-    .env-pocket::before { content: ""; position: absolute; inset: 0; border-radius: 16px; background: var(--env-bg); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); filter: brightness(0.95); }
-    .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 106px; background: var(--env-flap); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transform: rotateX(170deg); transition: transform 0.85s cubic-bezier(0.22,1,0.36,1) 0.55s; z-index: 4; }
-    .wax-seal { position: absolute; left: 50%; top: 88px; width: 62px; height: 62px; margin-left: -31px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ff7597, #be185d 72%, #500724 100%); border: 2px solid #ffe4ed; color: #fff7fa; font-family: 'Aref Ruqaa', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 5; transform: scale(0) rotate(-25deg); opacity: 0; transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1) 1.2s, opacity 0.3s ease 1.2s; }
-    .envelope-wrap.sealed .env-letter-slide { transform: translateY(14px); }
-    .envelope-wrap.sealed .env-flap { transform: rotateX(0deg); }
-    .envelope-wrap.sealed .wax-seal { transform: scale(1) rotate(0deg); opacity: 1; }
-
-    .btn { width: 100%; border: none; border-radius: 16px; padding: 14px 16px; font-family: inherit; font-size: 1.02rem; font-weight: 800; cursor: pointer; transition: transform 0.2s ease; }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: linear-gradient(135deg, #f9c5d5 0%, #d8b4fe 55%, #a78bfa 100%); color: #190c24; }
-    .btn-secondary { background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
-
-    .empty-box { text-align: center; padding: 26px 14px; border: 1px dashed var(--border); border-radius: 18px; color: var(--muted); font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+    .paper-picker { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+    .paper-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.09); color: var(--text); font-family: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+    .paper-chip.active { border-color: var(--accent); background: rgba(244,184,200,.26); color: #fff; }
+    .swatch { width: 13px; height: 13px; border-radius: 50%; }
+    .letter-paper { background: repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--paper-line) 34px), var(--paper-bg); color: var(--paper-ink); border-radius: 22px; padding: 18px 16px 14px; margin-bottom: 14px; }
+    .letter-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .sender-corner { flex: 1; }
+    .sender-corner label { display: block; font-size: .74rem; color: var(--paper-accent); font-weight: 800; }
+    .sender-corner input { width: 100%; background: transparent; border: none; border-bottom: 1.5px dashed rgba(157,44,94,.48); color: var(--paper-ink); font-family: 'Aref Ruqaa', serif; font-size: 1.2rem; outline: none; }
+    .letter-body textarea { width: 100%; min-height: 150px; background: transparent; border: none; color: var(--paper-ink); font-family: inherit; font-size: 1rem; line-height: 34px; resize: none; outline: none; }
+    .btn { width: 100%; border: none; border-radius: 16px; padding: 14px 16px; font-family: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, #f9c5d5, #d8b4fe 55%, #a78bfa); color: #190c24; }
+    .btn-secondary { background: rgba(255,255,255,.12); color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
+    .empty-box { text-align: center; padding: 26px 14px; border: 1px dashed var(--border); border-radius: 18px; color: var(--muted); font-weight: 700; margin-bottom: 14px; }
     .box-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
-    .box-tab { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .box-tab { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,.08); color: var(--text); font-size: .78rem; font-weight: 700; cursor: pointer; }
     .box-tab.active { background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #190c24; border-color: transparent; }
-    .msg-item { background: rgba(18,10,34,0.68); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; margin-bottom: 10px; animation: cardIn 0.3s ease; }
-    .msg-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--accent); font-weight: 800; margin-bottom: 5px; gap: 8px; }
-    .msg-text { font-size: 0.95rem; line-height: 1.65; white-space: pre-wrap; }
-    .error { color: var(--danger); font-size: 0.84rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #190c24; font-weight: 800; font-size: 0.86rem; padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 99; }
+    .msg-item { background: rgba(18,10,34,.68); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; margin-bottom: 10px; }
+    .msg-head { display: flex; justify-content: space-between; font-size: .8rem; color: var(--accent); font-weight: 800; margin-bottom: 5px; gap: 8px; }
+    .msg-text { font-size: .95rem; line-height: 1.65; white-space: pre-wrap; }
+    .error { color: var(--danger); font-size: .84rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #f9c5d5, #c9a7ff); color: #190c24; font-weight: 800; padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 99; }
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
-
-    .vault-modal { position: fixed; inset: 0; background: rgba(8, 5, 22, 0.72); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
+    .vault-modal { position: fixed; inset: 0; background: rgba(8,5,22,.72); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
     .vault-box { width: 100%; max-width: 340px; background: #1d1033; border: 1px solid var(--border); border-radius: 22px; padding: 20px; text-align: center; }
-    .vault-box input { width: 100%; margin: 12px 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; text-align: center; outline: none; }
-
-    footer { margin-top: auto; padding-top: 18px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; direction: ltr; }
-    .social-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.8rem; font-weight: 700; }
-    .social-pill svg { width: 15px; height: 15px; fill: var(--accent); }
+    .vault-box input { width: 100%; margin: 12px 0; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.08); color: #fff; text-align: center; outline: none; }
   </style>
 </head>
 <body>
-  <div class="ny-backdrop"></div>
-  <div class="ny-glow one"></div>
-  <div class="ny-glow two"></div>
-  <div class="float-emoji" style="left:8%;animation-duration:15s;animation-delay:0s;">🎆</div>
-  <div class="float-emoji" style="left:24%;animation-duration:19s;animation-delay:3s;">🥂</div>
-  <div class="float-emoji" style="left:48%;animation-duration:17s;animation-delay:6s;">🕛</div>
-  <div class="float-emoji" style="left:72%;animation-duration:21s;animation-delay:2s;">🎁</div>
-  <div class="float-emoji" style="left:88%;animation-duration:16s;animation-delay:5s;">✨</div>
-  <canvas id="fxCanvas"></canvas>
-
   <div class="app">
     <div class="topbar">
       <div class="brand" id="brandBtn"><span class="brand-dot"></span><span id="brandText">ميثاق 2027</span></div>
@@ -173,52 +81,29 @@
     </div>
 
     <div class="hero-year">
-      <div class="eyebrow" data-i18n="eyebrow">🎆 ليلة رأس السنة • بداية جديدة 🥂</div>
+      <div class="eyebrow">🎆 ليلة رأس السنة • بداية جديدة 🥂</div>
       <div class="year-num">2027</div>
     </div>
 
     <section id="viewWelcome" class="card">
-      <div class="royal-seal-header">
-        <div class="seal-ring">
-          <svg class="spin-svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" fill="none" stroke="#f9c5d5" stroke-width="2" stroke-dasharray="5 6" />
-            <circle cx="50" cy="50" r="39" fill="none" stroke="#c9a7ff" stroke-width="1.2" opacity="0.7" />
-          </svg>
-          <div class="seal-core"><span>2027</span><span>🕛</span></div>
-        </div>
-      </div>
       <div class="owner-banner">abdullah hikmat</div>
       <h1 data-i18n="welcomeTitle">أهلاً بك في 2027 🎆</h1>
-      <p class="subtitle" data-i18n="welcomeBody">عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.</p>
+      <p class="subtitle" data-i18n="welcomeBody">عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة.</p>
       <button id="startBtn" class="btn btn-primary" data-i18n="startBtn">✍️ اكتب أمنيتك الآن</button>
     </section>
 
     <section id="viewCompose" class="card hidden">
-      <div class="royal-seal-header">
-        <div class="seal-ring">
-          <svg class="spin-svg" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" fill="none" stroke="#f9c5d5" stroke-width="2" stroke-dasharray="5 6" />
-          </svg>
-          <div class="seal-core"><span>ختم</span><span>✨</span></div>
-        </div>
-      </div>
       <div class="owner-banner">abdullah hikmat</div>
       <h2 data-i18n="composeTitle">أمنيتك لسنة 2027</h2>
-      <div class="paper-picker">
-        <div class="paper-picker-label" data-i18n="paperLabel">🎨 اختر خلفية الورقة</div>
-        <div id="paperList" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
-      </div>
-      <div class="wish-wrap"><div class="wish-pill" id="wishBadge">🌟 أمنية 2027</div></div>
+      <div id="paperList" class="paper-picker"></div>
       <div class="letter-paper">
         <div class="letter-top">
           <div class="sender-corner">
             <label for="senderName" data-i18n="fromLabel">الاسم</label>
-            <input id="senderName" type="text" maxlength="32" data-i18n-ph="senderNamePh" placeholder="اكتب اسمك..." />
+            <input id="senderName" type="text" maxlength="32" placeholder="اكتب اسمك..." />
           </div>
-          <div class="stamp">2027<br /><span id="stampDate"></span></div>
         </div>
-        <div class="letter-body"><textarea id="msgText" maxlength="450" data-i18n-ph="msgPh" placeholder="اكتب أمنيتك لسنة 2027..."></textarea></div>
-        <div class="letter-footer"><span id="wishFooter">🌟 أمنية 2027</span><span><span id="charCount">0</span> / 450</span></div>
+        <div class="letter-body"><textarea id="msgText" maxlength="450" placeholder="اكتب أمنيتك لسنة 2027..."></textarea></div>
       </div>
       <div id="composeError" class="error hidden"></div>
       <button id="sendBtn" class="btn btn-primary" data-i18n="sendBtn">🕯️ ختم وإغلاق الرسالة</button>
@@ -226,15 +111,8 @@
 
     <section id="viewSealed" class="card hidden">
       <div class="owner-banner">abdullah hikmat</div>
-      <div class="seal-stage">
-        <div class="envelope-wrap" id="envelopeWrap">
-          <div class="env-back"></div>
-          <div class="env-letter-slide"><div class="mini-name" id="envSenderName"></div><div class="mini-line"></div><div class="mini-line" style="width:65%;"></div><div class="mini-line" style="width:74%;"></div></div>
-          <div class="env-pocket"></div><div class="env-flap"></div><div class="wax-seal">2027</div>
-        </div>
-        <h2 data-i18n="sealedTitle">انختمت أمنيتك بنجاح 🎉</h2>
-        <p class="subtitle" id="sealedMeta" style="margin-bottom:16px;"></p>
-      </div>
+      <h2 data-i18n="sealedTitle">انختمت أمنيتك بنجاح 🎉</h2>
+      <p class="subtitle" id="sealedMeta"></p>
       <button id="sendToFriendBtn" class="btn btn-primary" data-i18n="sendFriend">📤 أرسله للصديق</button>
     </section>
 
@@ -245,17 +123,6 @@
       <button id="inboxShareBtn" class="btn btn-primary" type="button" data-i18n="sendFriend">📤 أرسله للصديق</button>
       <button id="backFromInbox" class="btn btn-secondary" type="button" data-i18n="backBtn">↩️ رجوع</button>
     </section>
-
-    <footer>
-      <a class="social-pill" href="https://instagram.com/shwani_2005" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm8.2 2H8A4 4 0 0 0 4 8v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4zm-4 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zm5.2-3.3a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>
-        <span>@shwani_2005</span>
-      </a>
-      <a class="social-pill" href="https://www.snapchat.com/add/abdullah.3892" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 2.5c3.4 0 5.5 2.2 5.5 5.4 0 1.2-.3 2.3-.5 2.8.4.2.9.3 1.4.3.5 0 .9-.2 1.1-.3.3.7.1 1.5-.7 2-.5.3-1.2.6-1.4 1-.2.5.4 1.6 2.1 2.4.4.2.5.6.2 1-.5.6-1.6.9-2.7 1-.2.5-.4 1-.9 1.2-.6.2-1.4-.1-2.2-.2-.9-.1-1.7.5-2.4.5s-1.5-.6-2.4-.5c-.8.1-1.6.4-2.2.2-.5-.2-.7-.7-.9-1.2-1.1-.1-2.2-.4-2.7-1-.3-.4-.2-.8.2-1 1.7-.8 2.3-1.9 2.1-2.4-.2-.4-.9-.7-1.4-1-.8-.5-1-1.3-.7-2 .2.1.6.3 1.1.3.5 0 1-.1 1.4-.3-.2-.5-.5-1.6-.5-2.8 0-3.2 2.1-5.4 5.5-5.4z"/></svg>
-        <span>abdullah.3892</span>
-      </a>
-    </footer>
   </div>
 
   <div id="vaultModal" class="vault-modal hidden">
@@ -266,73 +133,77 @@
       <button id="vaultCancelBtn" class="btn btn-secondary" type="button">✕</button>
     </div>
   </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
     const FIREBASE_DB_URL = 'https://project-1418208528028631322-default-rtdb.firebaseio.com';
     const SECRET_VAULT_CODE = 'wwe';
+    // غيّر هذا المفتاح إلى رمز خاص بيك قبل النشر
+    const MY_OWNER_SECRET = 'abdullah-owner-2027-secret';
 
     const PAPERS = [
-      { id: 'rose-silk', ar: 'حرير وردي', ku: 'ئاوریشمی پەمەیی', swatch: '#f9c5d5', bg: 'linear-gradient(165deg, #fff8fa 0%, #f5dce6 100%)', line: 'rgba(157,44,94,0.14)', ink: '#291421', accent: '#9d2c5e', env: 'linear-gradient(145deg, #ffe7ef, #e8bfd1)', flap: 'linear-gradient(180deg, #fff0f5 0%, #dfb0c5 100%)' },
-      { id: 'lavender', ar: 'لافندر', ku: 'لاڤێندەر', swatch: '#d8b4fe', bg: 'linear-gradient(165deg, #faf6ff 0%, #e7d8ff 100%)', line: 'rgba(109,40,217,0.14)', ink: '#1e1035', accent: '#6d28d9', env: 'linear-gradient(145deg, #efe6ff, #cbb5f7)', flap: 'linear-gradient(180deg, #f6f0ff 0%, #bfa4f5 100%)' },
-      { id: 'mint', ar: 'نعناعي', ku: 'نەعنایی', swatch: '#99f6e4', bg: 'linear-gradient(165deg, #f3fffd 0%, #ccfbf1 100%)', line: 'rgba(15,118,110,0.14)', ink: '#0d2b28', accent: '#0f766e', env: 'linear-gradient(145deg, #dcfcf6, #9be8dc)', flap: 'linear-gradient(180deg, #ecfffc 0%, #84dcd0 100%)' },
-      { id: 'peach', ar: 'خوخي', ku: 'قۆخی', swatch: '#fed7aa', bg: 'linear-gradient(165deg, #fffaf4 0%, #fde6cf 100%)', line: 'rgba(154,52,18,0.14)', ink: '#2c160d', accent: '#c2410c', env: 'linear-gradient(145deg, #ffefe0, #f5c7a3)', flap: 'linear-gradient(180deg, #fff7ef 0%, #efb88e 100%)' },
-      { id: 'velvet', ar: 'مخملي', ku: 'قەدیفەیی', swatch: '#311b4f', bg: 'linear-gradient(165deg, #2b1847 0%, #170d29 100%)', line: 'rgba(244,184,200,0.15)', ink: '#fdf4f9', accent: '#f4b8c8', env: 'linear-gradient(145deg, #3c2261, #22123b)', flap: 'linear-gradient(180deg, #4b2c78 0%, #271542 100%)' }
+      { id: 'rose-silk', ar: 'حرير وردي', ku: 'ئاوریشمی پەمەیی', swatch: '#f9c5d5', bg: 'linear-gradient(165deg, #fff8fa 0%, #f5dce6 100%)', line: 'rgba(157,44,94,0.14)', ink: '#291421', accent: '#9d2c5e' },
+      { id: 'lavender', ar: 'لافندر', ku: 'لاڤێندەر', swatch: '#d8b4fe', bg: 'linear-gradient(165deg, #faf6ff 0%, #e7d8ff 100%)', line: 'rgba(109,40,217,0.14)', ink: '#1e1035', accent: '#6d28d9' },
+      { id: 'mint', ar: 'نعناعي', ku: 'نەعنایی', swatch: '#99f6e4', bg: 'linear-gradient(165deg, #f3fffd 0%, #ccfbf1 100%)', line: 'rgba(15,118,110,0.14)', ink: '#0d2b28', accent: '#0f766e' }
     ];
 
     const I18N = {
-      ar: { eyebrow: '🎆 ليلة رأس السنة • بداية جديدة 🥂', title: 'ميثاق 2027', welcomeTitle: 'أهلاً بك في 2027 🎆', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة تبقى محفوظة في مظروفٍ مختوم.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', paperLabel: '🎨 اختر خلفية الورقة', wish: '🌟 أمنية 2027', fromLabel: 'الاسم', senderNamePh: 'اكتب اسمك...', msgPh: 'اكتب أمنيتك لسنة 2027...', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', sendFriend: '📤 أرسله للصديق', inboxTitle: '📥 الوارد', backBtn: '↩️ رجوع', emptyBox: 'فارغ', allBoxes: 'الكل', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copied: 'تم نسخ الرابط! 📤' },
-      ku: { eyebrow: '🎆 شەوی سەری ساڵ • دەستپێکێکی نوێ 🥂', title: 'پەیمانی 2027', welcomeTitle: 'بەخێربێیت بۆ 2027 🎆', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت، بە هیوایەکی جوان لەناو زەرفێکی مۆرکراودا.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', paperLabel: '🎨 باکگراوندی کاغەز هەڵبژێرە', wish: '🌟 هیوای 2027', fromLabel: 'ناو', senderNamePh: 'ناوت بنووسە...', msgPh: 'هیواکەت بۆ ساڵی 2027 بنووسە...', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', sendFriend: '📤 بینێرە بۆ هاوڕێکەت', inboxTitle: '📥 هاتوو', backBtn: '↩️ گەڕانەوە', emptyBox: 'بەتاڵە', allBoxes: 'هەموو', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copied: 'لینک کۆپی کرا! 📤' }
+      ar: { welcomeTitle: 'أهلاً بك في 2027 🎆', welcomeBody: 'عام جديد يفتح أبوابه على أملٍ يليق بقلبك، وذكرى جميلة تبدأ بأمنية صادقة.', startBtn: '✍️ اكتب أمنيتك الآن', composeTitle: 'أمنيتك لسنة 2027', fromLabel: 'الاسم', sendBtn: '🕯️ ختم وإغلاق الرسالة', sealedTitle: 'انختمت أمنيتك بنجاح 🎉', sendFriend: '📤 أرسله للصديق', inboxTitle: '📥 الوارد', backBtn: '↩️ رجوع', emptyBox: 'فارغ', allBoxes: 'الكل', errName: 'اكتب اسمك أولاً.', errMsg: 'اكتب أمنيتك أولاً.', copied: 'تم نسخ الرابط! 📤' },
+      ku: { welcomeTitle: 'بەخێربێیت بۆ 2027 🎆', welcomeBody: 'ساڵێکی نوێ دەرگاکانی بە هیوایەک دەکاتەوە کە شایستەی دڵت بێت.', startBtn: '✍️ ئێستا هیواکەت بنووسە', composeTitle: 'هیوای 2027', fromLabel: 'ناو', sendBtn: '🕯️ مۆرکردن و داخستنی نامە', sealedTitle: 'هیواکەت بە سەرکەوتوویی مۆرکرا 🎉', sendFriend: '📤 بینێرە بۆ هاوڕێکەت', inboxTitle: '📥 هاتوو', backBtn: '↩️ گەڕانەوە', emptyBox: 'بەتاڵە', allBoxes: 'هەموو', errName: 'تکایە سەرەتا ناوت بنووسە.', errMsg: 'تکایە هیواکەت بنووسە.', copied: 'لینک کۆپی کرا! 📤' }
     };
 
     const $ = (id) => document.getElementById(id);
-    const cleanKey = (s) => String(s || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
     const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    function genBoxKey() {
-      if (crypto.randomUUID) return 'box-' + crypto.randomUUID().replace(/-/g, '').slice(0, 12);
-      return 'box-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+    const cleanKey = (s) => String(s || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+
+    function randHex(bytes = 12) {
+      return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), b => b.toString(16).padStart(2, '0')).join('');
     }
 
     const params = new URLSearchParams(location.search);
+    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
     const urlBox = cleanKey(params.get('box') || params.get('to'));
-    let myBoxKey = urlBox || cleanKey(localStorage.getItem('mithaq_my_box')) || genBoxKey();
-    localStorage.setItem('mithaq_my_box', myBoxKey);
+    const urlKey = cleanKey(hashParams.get('k'));
+
+    let myBoxKey = urlBox || cleanKey(localStorage.getItem('mithaq_box_v2')) || ('box-' + randHex(8));
+    let mySecret = urlKey || cleanKey(localStorage.getItem('mithaq_sec_v2')) || randHex(16);
+    localStorage.setItem('mithaq_box_v2', myBoxKey);
+    localStorage.setItem('mithaq_sec_v2', mySecret);
 
     let lang = localStorage.getItem('mithaq_lang') || 'ar';
-    let paperIdx = Number(localStorage.getItem('mithaq_paper') || 0);
-    let vaultUnlocked = false;
+    let paperIdx = 0;
+    let ownerMode = false;
     let selectedVaultBox = '__ALL__';
     let allBoxesCache = {};
-    let tapCount = 0;
-    let tapTimer = null;
+    let tapCount = 0, tapTimer = null;
 
-    const fx = $('fxCanvas'), fctx = fx.getContext('2d');
-    let W = 0, H = 0; const stars = [], sparks = [];
-    const palette = ['#f9c5d5', '#d8b4fe', '#99f6e4', '#fff1f7', '#c084fc'];
-    function resizeFx() { W = fx.width = innerWidth; H = fx.height = innerHeight; }
-    addEventListener('resize', resizeFx); resizeFx();
-    for (let i = 0; i < 55; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + 0.5, a: Math.random(), d: Math.random() * 0.016 + 0.006 });
-    function burstFirework(x, y, count = 34) {
-      const col = palette[Math.floor(Math.random() * palette.length)];
-      for (let i = 0; i < count; i++) { const a = (Math.PI * 2 * i) / count + Math.random() * 0.2, sp = Math.random() * 2.8 + 0.9; sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: Math.random() * 0.016 + 0.01, color: i % 3 === 0 ? '#f9c5d5' : col }); }
+    async function deriveAesKey(secret) {
+      const enc = new TextEncoder();
+      const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode('mithaq-2027'), iterations: 30000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     }
-    setInterval(() => burstFirework(W * (0.15 + Math.random() * 0.7), H * (0.12 + Math.random() * 0.34), 24), 2400);
-    (function loop() {
-      fctx.clearRect(0, 0, W, H);
-      stars.forEach(s => { s.a += s.d; fctx.fillStyle = `rgba(255,235,245,${0.25 + Math.abs(Math.sin(s.a)) * 0.7})`; fctx.beginPath(); fctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fctx.fill(); });
-      for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.025; p.life -= p.decay; if (p.life <= 0) { sparks.splice(i, 1); continue; } fctx.globalAlpha = p.life; fctx.fillStyle = p.color; fctx.beginPath(); fctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); fctx.fill(); }
-      fctx.globalAlpha = 1; requestAnimationFrame(loop);
-    })();
+    async function encryptMsg(text, secret) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(secret);
+      const buf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(text));
+      const toB64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+      return { iv: toB64(iv), ct: toB64(buf) };
+    }
+    async function decryptMsg(item, secret) {
+      try {
+        const fromB64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+        const key = await deriveAesKey(secret);
+        const buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(item.iv) }, key, fromB64(item.ct));
+        return new TextDecoder().decode(buf);
+      } catch { return null; }
+    }
 
     function showToast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
-    function shareUrl() { return `${location.origin}${location.pathname}?box=${encodeURIComponent(myBoxKey)}`; }
-    function dbBoxUrl(key) { return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes/${encodeURIComponent(key)}/messages.json`; }
+    function shareUrl() { return `${location.origin}${location.pathname}?box=${encodeURIComponent(myBoxKey)}#k=${encodeURIComponent(mySecret)}`; }
+    function dbBoxUrl(box) { return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes/${encodeURIComponent(box)}/messages.json`; }
 
     async function saveToCloud(payload) {
-      try {
-        await fetch(dbBoxUrl(myBoxKey), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      } catch {}
+      try { await fetch(dbBoxUrl(myBoxKey), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); } catch {}
     }
 
     function renderMessagesList(arr, showBoxName) {
@@ -341,12 +212,9 @@
         list.innerHTML = `<div class="empty-box">${I18N[lang].emptyBox}</div>`;
         return;
       }
-      list.innerHTML = arr.map(m => `
-        <div class="msg-item">
-          <div class="msg-head"><span>💌 ${esc(m.sender)}${showBoxName ? ` • <small style="opacity:.75">${esc(m._box || '')}</small>` : ''}</span><span>${esc(m.dateStr || '')}</span></div>
-          <div class="msg-text">${esc(m.text || '')}</div>
-        </div>
-      `).join('');
+      list.innerHTML = arr.map(m =>
+        `<div class="msg-item"><div class="msg-head"><span>💌 ${esc(m.sender)}${showBoxName ? ` • <small>${esc(m._box || '')}</small>` : ''}</span><span>${esc(m.dateStr || '')}</span></div><div class="msg-text">${esc(m.plain)}</div></div>`
+      ).join('');
     }
 
     function renderVaultTabs() {
@@ -365,13 +233,15 @@
       });
     }
 
-    function applyVaultFilter() {
+    async function applyVaultFilter() {
       const rows = [];
       for (const [boxName, boxData] of Object.entries(allBoxesCache)) {
         if (selectedVaultBox !== '__ALL__' && selectedVaultBox !== boxName) continue;
         const msgs = boxData && boxData.messages ? Object.values(boxData.messages) : [];
         for (const m of msgs) {
-          if (m && typeof m === 'object') rows.push({ ...m, _box: boxName });
+          if (!m || typeof m !== 'object') continue;
+          const plain = await decryptMsg(m, MY_OWNER_SECRET) || await decryptMsg(m, mySecret) || m.text || '';
+          rows.push({ ...m, plain, _box: boxName });
         }
       }
       rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -381,128 +251,87 @@
     async function loadInbox() {
       const list = $('inboxList');
       list.innerHTML = `<div class="empty-box">${I18N[lang].emptyBox}</div>`;
-      if (vaultUnlocked) {
-        try {
+      try {
+        if (ownerMode) {
           const res = await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, '')}/boxes.json`);
           const boxes = await res.json();
           allBoxesCache = boxes && typeof boxes === 'object' ? boxes : {};
           renderVaultTabs();
-          applyVaultFilter();
-        } catch {}
-        return;
-      }
-      $('boxTabs').classList.add('hidden');
-      try {
+          await applyVaultFilter();
+          return;
+        }
+        $('boxTabs').classList.add('hidden');
         const res = await fetch(dbBoxUrl(myBoxKey));
         const data = await res.json();
         const arr = data ? Object.values(data).reverse() : [];
-        renderMessagesList(arr, false);
+        const rows = [];
+        for (const m of arr) {
+          const plain = await decryptMsg(m, mySecret);
+          if (plain) rows.push({ ...m, plain });
+        }
+        renderMessagesList(rows, false);
       } catch {}
     }
 
     function applyPaper() {
       const p = PAPERS[paperIdx] || PAPERS[0];
       const r = document.documentElement.style;
-      r.setProperty('--paper-bg', p.bg); r.setProperty('--paper-line', p.line); r.setProperty('--paper-ink', p.ink);
-      r.setProperty('--paper-accent', p.accent); r.setProperty('--env-bg', p.env); r.setProperty('--env-flap', p.flap);
-      localStorage.setItem('mithaq_paper', String(paperIdx));
-      renderPapers();
-    }
-    function renderPapers() {
-      const list = $('paperList'); list.innerHTML = '';
-      PAPERS.forEach((p, i) => {
-        const b = document.createElement('button'); b.type = 'button';
-        b.className = 'paper-chip' + (i === paperIdx ? ' active' : '');
-        b.innerHTML = `<span class="swatch" style="background:${p.swatch}"></span><span>${lang === 'ku' ? p.ku : p.ar}</span>`;
-        b.onclick = () => { paperIdx = i; applyPaper(); };
-        list.appendChild(b);
-      });
+      r.setProperty('--paper-bg', p.bg); r.setProperty('--paper-line', p.line); r.setProperty('--paper-ink', p.ink); r.setProperty('--paper-accent', p.accent);
+      $('paperList').innerHTML = PAPERS.map((x, i) => `<button type="button" class="paper-chip ${i === paperIdx ? 'active' : ''}" data-i="${i}"><span class="swatch" style="background:${x.swatch}"></span><span>${lang === 'ku' ? x.ku : x.ar}</span></button>`).join('');
+      $('paperList').querySelectorAll('.paper-chip').forEach(b => b.onclick = () => { paperIdx = Number(b.dataset.i); applyPaper(); });
     }
     function applyLang() {
       const d = I18N[lang];
       document.documentElement.lang = lang === 'ku' ? 'ckb' : 'ar';
       document.body.classList.toggle('lang-ku', lang === 'ku');
       $('btnAr').classList.toggle('active', lang === 'ar'); $('btnKu').classList.toggle('active', lang === 'ku');
-      $('brandText').textContent = d.title;
       document.querySelectorAll('[data-i18n]').forEach(e => { const k = e.getAttribute('data-i18n'); if (d[k]) e.textContent = d[k]; });
-      document.querySelectorAll('[data-i18n-ph]').forEach(e => { const k = e.getAttribute('data-i18n-ph'); if (d[k]) e.placeholder = d[k]; });
-      $('wishBadge').textContent = d.wish; $('wishFooter').textContent = d.wish;
-      $('stampDate').textContent = new Date().toLocaleDateString('en-GB').slice(0, 5);
-      renderPapers();
-      if (vaultUnlocked) renderVaultTabs();
+      applyPaper();
+      if (ownerMode) renderVaultTabs();
     }
-    function showView(id) { ['viewWelcome', 'viewCompose', 'viewSealed', 'viewInbox'].forEach(v => $(v).classList.toggle('hidden', v !== id)); scrollTo({ top: 0, behavior: 'smooth' }); }
+    function showView(id) { ['viewWelcome', 'viewCompose', 'viewSealed', 'viewInbox'].forEach(v => $(v).classList.toggle('hidden', v !== id)); }
 
     async function shareToFriend() {
       const url = shareUrl();
-      if (navigator.share) {
-        try { await navigator.share({ title: 'ميثاق 2027', url }); return; } catch {}
-      }
+      if (navigator.share) { try { await navigator.share({ title: 'ميثاق 2027', url }); return; } catch {} }
       try { await navigator.clipboard.writeText(url); showToast(I18N[lang].copied); } catch {}
     }
-
-    function openVaultPrompt() {
-      $('vaultCodeInput').value = '';
-      $('vaultModal').classList.remove('hidden');
-      setTimeout(() => $('vaultCodeInput').focus(), 50);
-    }
-
-    $('brandBtn').onclick = () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 1600);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        openVaultPrompt();
-      } else {
-        showView('viewWelcome');
-      }
-    };
-
-    $('vaultCancelBtn').onclick = () => $('vaultModal').classList.add('hidden');
-    $('vaultEnterBtn').onclick = () => {
-      if ($('vaultCodeInput').value.trim().toLowerCase() === SECRET_VAULT_CODE) {
-        vaultUnlocked = true;
-        selectedVaultBox = '__ALL__';
-        $('vaultModal').classList.add('hidden');
-        showView('viewInbox');
-        loadInbox();
-      } else {
-        $('vaultModal').classList.add('hidden');
-      }
-    };
 
     $('btnAr').onclick = () => { lang = 'ar'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
     $('btnKu').onclick = () => { lang = 'ku'; localStorage.setItem('mithaq_lang', lang); applyLang(); };
     $('backFromInbox').onclick = () => showView('viewWelcome');
-    $('startBtn').onclick = () => { showView('viewCompose'); burstFirework(W * 0.5, H * 0.25, 24); };
-    $('msgText').oninput = e => $('charCount').textContent = e.target.value.length;
+    $('startBtn').onclick = () => showView('viewCompose');
     $('inboxBtn').onclick = () => { showView('viewInbox'); loadInbox(); };
     $('sendToFriendBtn').onclick = shareToFriend;
     $('inboxShareBtn').onclick = shareToFriend;
+
+    $('brandBtn').onclick = () => {
+      tapCount++; clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1600);
+      if (tapCount >= 5) { tapCount = 0; $('vaultCodeInput').value = ''; $('vaultModal').classList.remove('hidden'); }
+      else showView('viewWelcome');
+    };
+    $('vaultCancelBtn').onclick = () => $('vaultModal').classList.add('hidden');
+    $('vaultEnterBtn').onclick = () => {
+      ownerMode = $('vaultCodeInput').value.trim().toLowerCase() === SECRET_VAULT_CODE;
+      selectedVaultBox = '__ALL__';
+      $('vaultModal').classList.add('hidden');
+      if (ownerMode) { showView('viewInbox'); loadInbox(); }
+    };
 
     $('sendBtn').onclick = async () => {
       const sender = $('senderName').value.trim(), text = $('msgText').value.trim();
       if (!sender) { $('composeError').textContent = I18N[lang].errName; $('composeError').classList.remove('hidden'); return; }
       if (!text) { $('composeError').textContent = I18N[lang].errMsg; $('composeError').classList.remove('hidden'); return; }
       $('composeError').classList.add('hidden');
-      const paper = PAPERS[paperIdx] || PAPERS[0];
-      const dateStr = new Date().toLocaleString(lang === 'ku' ? 'en-GB' : 'ar-IQ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-      const payload = { sender, text, wish: I18N[lang].wish, paper: paper.id, dateStr, createdAt: Date.now() };
-      await saveToCloud(payload);
-      $('envSenderName').textContent = sender;
+      const dateStr = new Date().toLocaleString('ar-IQ', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const cipher = await encryptMsg(text, mySecret);
+      await saveToCloud({ sender, ...cipher, dateStr, createdAt: Date.now() });
       $('sealedMeta').textContent = `${sender} • ${dateStr}`;
       showView('viewSealed');
-      const env = $('envelopeWrap'); env.classList.remove('sealed');
-      setTimeout(() => { env.classList.add('sealed'); burstFirework(W / 2, H * 0.42, 48); }, 120);
     };
 
-    applyPaper(); applyLang();
-    if (location.hash.toLowerCase() === `#${SECRET_VAULT_CODE}`) {
-      vaultUnlocked = true;
-      showView('viewInbox');
-      loadInbox();
-    }
+    applyLang();
   </script>
 </body>
 </html>
